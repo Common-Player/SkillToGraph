@@ -1,0 +1,66 @@
+<!doctype html>
+@@MARKER@@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect width="32" height="32" rx="9" fill="#087969"/>
+    <path d="M10 10H22L10 22H22" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+    <g fill="#FFF"><circle cx="10" cy="10" r="3"/><circle cx="22" cy="22" r="3"/></g>
+    <g fill="#86ebcc"><circle cx="22" cy="10" r="3"/><circle cx="10" cy="22" r="3"/></g>
+  </svg>SkillToGraph</div>
+  <nav id="tabs"></nav>
+  <div class="actions">
+    <button data-action="lang" id="lang"></button>
+    <button data-action="help" data-icon="help"></button>
+    <span class="divider"></span>
+    <button class="green" data-action="export" id="export"></button>
+  </div>
+</header>
+<main>
+  <aside id="left">
+    <section id="project"></section>
+    <label class="search"><span id="glass"></span><input type="search" id="search" autocomplete="off"><kbd>/</kbd></label>
+    <div class="section" id="list-title"></div>
+    <div id="outline"></div>
+    <footer>
+      <button data-action="files" id="files"></button>
+      <button data-action="about" id="about"></button>
+    </footer>
+  </aside>
+  <section id="canvas">
+    <svg id="stage" width="100%" height="100%" tabindex="0" role="group"><g id="scene"></g></svg>
+    <div class="bar upper">
+      <div class="cluster"><button data-action="left" data-icon="panelL"></button></div>
+      <div id="pathbar" class="cluster"></div>
+      <div class="cluster"><button data-action="right" data-icon="panelR"></button></div>
+    </div>
+    <div id="layout-note" hidden></div>
+    <div class="bar lower">
+      <div class="cluster" id="legend"></div>
+      <div class="cluster">
+        <button data-action="minus" data-icon="minus"></button>
+        <button data-action="actual" id="zoom"></button>
+        <button data-action="plus" data-icon="plus"></button>
+        <span class="divider"></span>
+        <button data-action="fit" data-icon="fit"></button>
+      </div>
+      <div class="cluster"><button data-action="focus" id="focus"></button></div>
+    </div>
+  </section>
+  <aside id="right"></aside>
+</main>
+<div id="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<noscript>Enable JavaScript to explore this offline graph.</noscript>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+{
+  "slug": "grilling",
+  "repo": "mattpocock/skills",
+  "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+  "path": "skills/productivity/grilling",
+  "en": {
+    "title": "Grilling",
+    "description": "The interview behind /grill-me groups independent choices into rounds and sends an agent to check facts before you choose.",
+    "question": "Should a notes app ask about edit conflicts before you decide whether to sync across devices?",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "map",
+            "kind": "input",
+            "label": "Map the choices",
+            "description": "Start with a proposal and link decisions to their prerequisites. For a notes app, cloud sync would introduce a choice about conflicting edits.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 6,
+              "end": 6
+            }
+          },
+          {
+            "id": "ready",
+            "kind": "step",
+            "label": "Pick this round",
+            "description": "Gather every choice that can be made with what is settled so far. A question about resolving conflicts must wait until the user chooses cloud sync.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            }
+          },
+          {
+            "id": "facts",
+            "kind": "decision",
+            "label": "Need a project fact?",
+            "description": "Separate what the project already does from what the user wants. An existing sync provider is something the agent can check.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 28,
+              "end": 28
+            }
+          },
+          {
+            "id": "research",
+            "kind": "tool",
+            "label": "Delegate the check",
+            "description": "Send a subagent with fresh context to inspect the relevant files or tools. Use the result to inform the options the user will see.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 28,
+              "end": 28
+            }
+          },
+          {
+            "id": "ask",
+            "kind": "step",
+            "label": "Ask the full set",
+            "description": "Present the independent choices together, each with a proposed answer. Give the user time to decide before moving on.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 24
+            }
+          },
+          {
+            "id": "again",
+            "kind": "decision",
+            "label": "More choices?",
+            "description": "Revisit the dependencies after each reply. Turning on sync makes conflict handling relevant. Keeping notes local may remove that question entirely.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 26,
+              "end": 30
+            }
+          },
+          {
+            "id": "confirm",
+            "kind": "rule",
+            "label": "Wait for agreement",
+            "description": "Check for missed branches, unchecked facts and hidden assumptions. Even when the questions run out, action waits for the user to confirm the plan is understood.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 30
+            }
+          },
+          {
+            "id": "number",
+            "kind": "step",
+            "label": "Number the questions",
+            "description": "Give each choice a number so the user can respond to several unrelated decisions in one reply.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            },
+            "parent": "ask"
+          },
+          {
+            "id": "suggest",
+            "kind": "step",
+            "label": "Make “yes” precise",
+            "description": "Ask whether to adopt the recommended option. For example, ask whether the first version should keep all notes on this device.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 24,
+              "end": 24
+            },
+            "parent": "ask"
+          },
+          {
+            "id": "listen",
+            "kind": "rule",
+            "label": "Wait for replies",
+            "description": "Pause before drafting follow-ups. A suggested default does not settle the user’s choice.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            },
+            "parent": "ask"
+          }
+        ],
+        "edges": [
+          {
+            "from": "map",
+            "to": "ready"
+          },
+          {
+            "from": "ready",
+            "to": "facts"
+          },
+          {
+            "from": "facts",
+            "to": "research",
+            "label": "Yes"
+          },
+          {
+            "from": "facts",
+            "to": "ask",
+            "label": "No"
+          },
+          {
+            "from": "research",
+            "to": "ask"
+          },
+          {
+            "from": "ask",
+            "to": "again"
+          },
+          {
+            "from": "again",
+            "to": "ready",
+            "label": "Next round"
+          },
+          {
+            "from": "again",
+            "to": "confirm",
+            "label": "All settled"
+          },
+          {
+            "from": "number",
+            "to": "suggest"
+          },
+          {
+            "from": "suggest",
+            "to": "listen"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "Check existing support",
+            "path": [
+              "map",
+              "ready",
+              "facts",
+              "research",
+              "ask",
+              "again",
+              "confirm"
+            ]
+          },
+          {
+            "label": "One round is enough",
+            "path": [
+              "map",
+              "ready",
+              "facts",
+              "ask",
+              "again",
+              "confirm"
+            ]
+          },
+          {
+            "label": "Sync prompts a follow-up",
+            "path": [
+              "map",
+              "ready",
+              "facts",
+              "ask",
+              "again",
+              "ready",
+              "facts",
+              "ask",
+              "again",
+              "confirm"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "interview",
+            "kind": "skill",
+            "label": "Review a proposal",
+            "description": "The interview aims to surface unresolved choices and get both sides to agree on what the plan means.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 6,
+              "end": 6
+            }
+          },
+          {
+            "id": "timing",
+            "kind": "rule",
+            "label": "Question timing",
+            "description": "Two questions belong together only if answering one cannot change what the other should ask.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 26,
+              "end": 26
+            }
+          },
+          {
+            "id": "evidence",
+            "kind": "tool",
+            "label": "Agent research",
+            "description": "Project state can often be verified directly. A subagent can collect evidence without making a design choice.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 28,
+              "end": 28
+            }
+          },
+          {
+            "id": "choice",
+            "kind": "step",
+            "label": "User decisions",
+            "description": "Recommendations help the user compare choices. The user’s answers determine which questions become relevant next.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            }
+          },
+          {
+            "id": "boundary",
+            "kind": "rule",
+            "label": "Permission to act",
+            "description": "A complete set of answers closes the interview only after any unspoken assumptions are accounted for. Acting requires explicit confirmation.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 30
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "interview",
+            "to": "timing",
+            "kind": "contains"
+          },
+          {
+            "from": "interview",
+            "to": "evidence",
+            "kind": "contains"
+          },
+          {
+            "from": "interview",
+            "to": "choice",
+            "kind": "contains"
+          },
+          {
+            "from": "interview",
+            "to": "boundary",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  },
+  "zh": {
+    "title": "Grilling 方案追问",
+    "description": "这是 /grill-me 调用的访谈技能。它按决策之间的依赖关系分轮提问，把事实核查交给子智能体，把取舍留给你。",
+    "question": "笔记应用还没决定要不要跨设备同步，现在就该讨论编辑冲突吗？",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "map",
+            "kind": "input",
+            "label": "梳理方案中的选择",
+            "description": "从方案中找出哪些选择依赖其他决定。比如做一款笔记应用，只有选了云端同步，才需要考虑两台设备同时修改笔记时怎么办。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 6,
+              "end": 6
+            }
+          },
+          {
+            "id": "ready",
+            "kind": "step",
+            "label": "筛选本轮问题",
+            "description": "把前提都已确定的选择放在同一轮。要不要开启云端同步还没定时，先把如何处理编辑冲突的问题留到后面。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            }
+          },
+          {
+            "id": "facts",
+            "kind": "decision",
+            "label": "需要核实项目现状吗？",
+            "description": "区分项目现状和用户意愿。项目是否已经接入某个同步服务，可以查代码确认。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 28,
+              "end": 28
+            }
+          },
+          {
+            "id": "research",
+            "kind": "tool",
+            "label": "交给子智能体核实",
+            "description": "让子智能体在独立的上下文里查看相关文件或工具。拿到事实后，再向用户介绍可选方案。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 28,
+              "end": 28
+            }
+          },
+          {
+            "id": "ask",
+            "kind": "step",
+            "label": "一次提出本轮问题",
+            "description": "把互不依赖、现在就能决定的问题一起列出来，为每个问题提出建议，等用户做出选择。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 24
+            }
+          },
+          {
+            "id": "again",
+            "kind": "decision",
+            "label": "还有问题待决定吗？",
+            "description": "收到答复后重新检查依赖关系。用户选择云端同步，就可以追问如何处理冲突。若笔记只存本地，这个问题可能直接消失。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 26,
+              "end": 30
+            }
+          },
+          {
+            "id": "confirm",
+            "kind": "rule",
+            "label": "等用户确认理解一致",
+            "description": "检查有没有遗漏的分支、未核实的事实或默认假设。问题问完后，仍需等用户确认双方对方案的理解一致，才能行动。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 30
+            }
+          },
+          {
+            "id": "number",
+            "kind": "step",
+            "label": "给问题编号",
+            "description": "为每个问题分配编号，让用户能在一次回复里分别回答多个独立问题。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            },
+            "parent": "ask"
+          },
+          {
+            "id": "suggest",
+            "kind": "step",
+            "label": "让“是”对应明确建议",
+            "description": "让肯定回答直接表示采纳建议。比如可以问，第一版是否先把笔记全部保存在本机？",
+            "source": {
+              "file": "SKILL.md",
+              "start": 24,
+              "end": 24
+            },
+            "parent": "ask"
+          },
+          {
+            "id": "listen",
+            "kind": "rule",
+            "label": "等待用户答复",
+            "description": "提出建议后先停下来。只有拿到用户的答复，才能判断下一轮该问什么。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            },
+            "parent": "ask"
+          }
+        ],
+        "edges": [
+          {
+            "from": "map",
+            "to": "ready"
+          },
+          {
+            "from": "ready",
+            "to": "facts"
+          },
+          {
+            "from": "facts",
+            "to": "research",
+            "label": "需要"
+          },
+          {
+            "from": "facts",
+            "to": "ask",
+            "label": "无需核实"
+          },
+          {
+            "from": "research",
+            "to": "ask"
+          },
+          {
+            "from": "ask",
+            "to": "again"
+          },
+          {
+            "from": "again",
+            "to": "ready",
+            "label": "进入下一轮"
+          },
+          {
+            "from": "again",
+            "to": "confirm",
+            "label": "全部确定"
+          },
+          {
+            "from": "number",
+            "to": "suggest"
+          },
+          {
+            "from": "suggest",
+            "to": "listen"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "先核实现有能力",
+            "path": [
+              "map",
+              "ready",
+              "facts",
+              "research",
+              "ask",
+              "again",
+              "confirm"
+            ]
+          },
+          {
+            "label": "一轮即可确定",
+            "path": [
+              "map",
+              "ready",
+              "facts",
+              "ask",
+              "again",
+              "confirm"
+            ]
+          },
+          {
+            "label": "开启同步后追问",
+            "path": [
+              "map",
+              "ready",
+              "facts",
+              "ask",
+              "again",
+              "ready",
+              "facts",
+              "ask",
+              "again",
+              "confirm"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "interview",
+            "kind": "skill",
+            "label": "梳理一项提案",
+            "description": "通过访谈找出方案中还没定下来的选择，让双方对方案含义达成共识。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 6,
+              "end": 6
+            }
+          },
+          {
+            "id": "timing",
+            "kind": "rule",
+            "label": "问题的先后顺序",
+            "description": "如果一个问题的答案会改变另一个问题的问法，就应拆成两轮。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 26,
+              "end": 26
+            }
+          },
+          {
+            "id": "evidence",
+            "kind": "tool",
+            "label": "智能体负责查证",
+            "description": "项目现状通常可以直接查证。子智能体负责搜集事实，设计取舍交由用户决定。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 28,
+              "end": 28
+            }
+          },
+          {
+            "id": "choice",
+            "kind": "step",
+            "label": "用户负责取舍",
+            "description": "每个问题都附上建议，方便用户权衡。用户的实际答复决定下一轮需要讨论什么。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 8,
+              "end": 8
+            }
+          },
+          {
+            "id": "boundary",
+            "kind": "rule",
+            "label": "行动前的确认",
+            "description": "问完所有分支后，还要排查未说清的假设。采取行动前，必须得到用户对双方理解的确认。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 30
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "interview",
+            "to": "timing",
+            "kind": "contains"
+          },
+          {
+            "from": "interview",
+            "to": "evidence",
+            "kind": "contains"
+          },
+          {
+            "from": "interview",
+            "to": "choice",
+            "kind": "contains"
+          },
+          {
+            "from": "interview",
+            "to": "boundary",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  }
+}

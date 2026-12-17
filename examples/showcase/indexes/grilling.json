@@ -1,0 +1,37 @@
+{
+  "url": "https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/productivity/grilling/",
+  "fingerprint": "ca48a18f214500538971008aef2f4c99cdaf4a5684673cef77b642af9ba874c1",
+  "lines": {
+    "SKILL.md": 30,
+    "agents/openai.yaml": 3
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SKILL.md",
+        "kind": "skill",
+        "description": "",
+        "source": {
+          "file": "SKILL.md",
+          "start": 1,
+          "end": 30
+        }
+      },
+      {
+        "id": "n2",
+        "label": "openai.yaml",
+        "kind": "resource",
+        "description": "agents/openai.yaml · 3 lines",
+        "source": {
+          "file": "agents/openai.yaml",
+          "start": 1,
+          "end": 3
+        }
+      }
+    ],
+    "edges": [],
+    "scenarios": []
+  },
+  "warnings": []
+}

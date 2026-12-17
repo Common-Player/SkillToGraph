@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/vercel-labs/skills/blob/97dc068369c333513f644050f39315cb745d73d4/skills/find-skills/",
+  "fingerprint": "2b2b809a4d0e1ca07b52c1d6a5970bb66bc2e9757866496b07e51b85b9640d22",
+  "lines": {
+    "SKILL.md": 140
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SKILL.md",
+        "kind": "skill",
+        "description": "",
+        "source": {
+          "file": "SKILL.md",
+          "start": 1,
+          "end": 140
+        }
+      }
+    ],
+    "edges": [],
+    "scenarios": []
+  },
+  "warnings": []
+}

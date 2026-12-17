@@ -1,0 +1,96 @@
+{
+  "views": {
+    "workflow": {
+      "nodes": [
+        {
+          "id": "history",
+          "label": "Commit history",
+          "kind": "input",
+          "description": "Start with the release label and a Git range or pasted log. A missing base revision changes which commits belong to the release, so ask for it first.",
+          "source": {"file": "SKILL.md", "start": 8, "end": 11}
+        },
+        {
+          "id": "sort",
+          "label": "Sort commits",
+          "kind": "script",
+          "description": "Pass the log to group.py to produce candidate sections. Review unclassified entries by hand and disclose when commit bodies were unavailable.",
+          "source": {"file": "SKILL.md", "start": 13, "end": 23}
+        },
+        {
+          "id": "breaking",
+          "label": "Breaking change?",
+          "kind": "decision",
+          "description": "Check the Upgrade group and the supplied context. If users must change how they use the product, lead with the required action.",
+          "source": {"file": "SKILL.md", "start": 25, "end": 31}
+        },
+        {
+          "id": "upgrade",
+          "label": "Write upgrade guide",
+          "kind": "step",
+          "description": "Explain what changed and how to migrate. If the evidence lacks a replacement, flag the missing step and ask for details.",
+          "source": {"file": "references/writing.md", "start": 3, "end": 9}
+        },
+        {
+          "id": "highlight",
+          "label": "Pick a highlight",
+          "kind": "step",
+          "description": "Choose a task the release makes easier. Open with one sentence about what users can now do.",
+          "source": {"file": "references/writing.md", "start": 11, "end": 16}
+        },
+        {
+          "id": "verify",
+          "label": "Verify the draft",
+          "kind": "rule",
+          "description": "Merge related changes, remove internal work, and check each claim against its supporting commits. Flag any unsupported migration steps.",
+          "source": {"file": "SKILL.md", "start": 33, "end": 37}
+        },
+        {
+          "id": "notes",
+          "label": "Release notes",
+          "kind": "output",
+          "description": "Return a Markdown draft with the version heading and supporting hashes. If the range contains only internal changes, say so in one sentence.",
+          "source": {"file": "SKILL.md", "start": 39, "end": 42}
+        },
+        {
+          "id": "read",
+          "parent": "sort",
+          "label": "Read records",
+          "kind": "input",
+          "description": "A NUL separator preserves multiline bodies. For a pasted log, parse one commit per line and report the first malformed record by number.",
+          "source": {"file": "scripts/group.py", "start": 8, "end": 18}
+        },
+        {
+          "id": "flag",
+          "parent": "sort",
+          "label": "Flag breaking changes",
+          "kind": "rule",
+          "description": "An exclamation mark in the commit prefix or a BREAKING CHANGE line in the body takes priority over the conventional commit type.",
+          "source": {"file": "scripts/group.py", "start": 21, "end": 27}
+        },
+        {
+          "id": "group",
+          "parent": "sort",
+          "label": "Group by impact",
+          "kind": "step",
+          "description": "Collect each commit under its candidate section. Preserve the hash, subject, and body so the writer can check the original evidence.",
+          "source": {"file": "scripts/group.py", "start": 30, "end": 36}
+        }
+      ],
+      "edges": [
+        {"from": "history", "to": "sort"},
+        {"from": "sort", "to": "breaking"},
+        {"from": "breaking", "to": "upgrade", "label": "Yes"},
+        {"from": "breaking", "to": "highlight", "label": "No"},
+        {"from": "upgrade", "to": "verify"},
+        {"from": "highlight", "to": "verify"},
+        {"from": "verify", "to": "notes"},
+        {"from": "read", "to": "flag"},
+        {"from": "flag", "to": "group"}
+      ],
+      "scenarios": [
+        {"label": "Breaking release", "path": ["history", "sort", "breaking", "upgrade", "verify", "notes"]},
+        {"label": "Routine release", "path": ["history", "sort", "breaking", "highlight", "verify", "notes"]}
+      ]
+    }
+  }
+}

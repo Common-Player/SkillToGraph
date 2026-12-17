@@ -1,0 +1,577 @@
+{
+  "views": {
+    "workflow": {
+      "nodes": [
+        {
+          "id": "source",
+          "kind": "input",
+          "label": "确定目标 Skill",
+          "description": "输入本地目录、SKILL.md 或公开 GitHub 链接。若只提供技能名，先定位到唯一目录。本图分析的是 SkillToGraph 自身。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 10,
+            "end": 12
+          }
+        },
+        {
+          "id": "mode",
+          "kind": "decision",
+          "label": "如何分析这个 Skill？",
+          "description": "默认由当前 Agent 读懂指令与分支，再让 Python 校验和绘图。只有明确要求快速查看结构时，才跳过语义分析。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 25,
+            "end": 27
+          }
+        },
+        {
+          "id": "author",
+          "kind": "group",
+          "label": "按源码编写语义图",
+          "description": "Agent 在同一份快照中核对依据，用中文描述步骤、判断条件和可选路径，写成图谱 JSON。展开可查看这张图的制作过程。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 27,
+            "end": 32
+          }
+        },
+        {
+          "id": "snapshot",
+          "kind": "tool",
+          "label": "保存本地快照",
+          "description": "用 --snapshot 固定本次读取的文件，后续分析与绘图共享这份材料。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 14,
+            "end": 18
+          },
+          "parent": "author"
+        },
+        {
+          "id": "inspect",
+          "kind": "step",
+          "label": "定位关键源码",
+          "description": "用 --inspect 列出文件和带行号的内容，从 SKILL.md 追踪到命令入口、校验器与渲染器。只读取目标文本。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 19,
+            "end": 23
+          },
+          "parent": "author"
+        },
+        {
+          "id": "mapping",
+          "kind": "step",
+          "label": "标注节点与连线",
+          "description": "每个节点都指向一个文件和行号区间。只为有依据的关系连线，推断出的关系可用 inferred 标记。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 29,
+            "end": 30
+          },
+          "parent": "author"
+        },
+        {
+          "id": "paths",
+          "kind": "step",
+          "label": "补充示例路径",
+          "description": "把用户最关心的选择写成可逐步浏览的场景。本图还编写了能力概览，文件关系由程序提取。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 31,
+            "end": 32
+          },
+          "parent": "author"
+        },
+        {
+          "id": "direct",
+          "kind": "tool",
+          "label": "直接读取技能目录",
+          "description": "快速模式只需把目标交给命令行工具，省去手工编写图谱的步骤。此时所有视图均由静态规则生成。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 40,
+            "end": 40
+          }
+        },
+        {
+          "id": "check",
+          "kind": "decision",
+          "label": "图谱校验通过？",
+          "description": "Python 先生成基础视图，再按视图名称替换 Agent 提供的部分。校验器检查源码行号、分组、连线和场景路径。",
+          "source": {
+            "file": "scripts/stg/model.py",
+            "start": 138,
+            "end": 165
+          }
+        },
+        {
+          "id": "outline",
+          "kind": "step",
+          "label": "提取三种基础视图",
+          "description": "解析标题、列表和条件，生成工作流与概览。扫描文件之间的引用，生成架构图。",
+          "source": {
+            "file": "scripts/stg/analyze.py",
+            "start": 301,
+            "end": 333
+          },
+          "parent": "check"
+        },
+        {
+          "id": "merge",
+          "kind": "step",
+          "label": "合并自定义视图",
+          "description": "若有自定义视图，逐个替换自动结果。若图谱声明了指纹，还要确认指纹与文件集一致。",
+          "source": {
+            "file": "scripts/stg/model.py",
+            "start": 144,
+            "end": 165
+          },
+          "parent": "check"
+        },
+        {
+          "id": "guard",
+          "kind": "rule",
+          "label": "检查引用和路径",
+          "description": "节点必须绑定有效行号，连线端点必须存在。场景只能沿顶层节点间已有的流程边或推断边移动。",
+          "source": {
+            "file": "references/graph.md",
+            "start": 45,
+            "end": 51
+          },
+          "parent": "check"
+        },
+        {
+          "id": "repair",
+          "kind": "step",
+          "label": "修正图谱后重试",
+          "description": "如果标注的行号超出文件范围，就回到同一份快照核对原文，修正 JSON 后再生成。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 42,
+            "end": 42
+          }
+        },
+        {
+          "id": "html",
+          "kind": "tool",
+          "label": "生成离线 HTML",
+          "description": "使用 --lang zh 显示中文界面。程序把图谱、阅读器和可选源码打包为单一 HTML 文件。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 34,
+            "end": 40
+          }
+        },
+        {
+          "id": "payload",
+          "kind": "step",
+          "label": "选择是否嵌入源码",
+          "description": "通常嵌入捕获的文本，便于点击节点核对源码。使用 --no-source 时，传给渲染器的是空文件集。",
+          "source": {
+            "file": "scripts/skill_to_graph.py",
+            "start": 137,
+            "end": 140
+          },
+          "parent": "html"
+        },
+        {
+          "id": "template",
+          "kind": "script",
+          "label": "组装页面与交互代码",
+          "description": "把图谱编码为 JSON，处理会被浏览器识别为标签的字符。再将数据、样式、布局库和交互脚本注入模板。",
+          "source": {
+            "file": "scripts/stg/render.py",
+            "start": 20,
+            "end": 40
+          },
+          "parent": "html"
+        },
+        {
+          "id": "save",
+          "kind": "tool",
+          "label": "写入目标文件",
+          "description": "先检查输出路径，避免与受保护输入冲突或意外覆盖。程序在目标目录准备临时文件，再写入指定位置。",
+          "source": {
+            "file": "scripts/skill_to_graph.py",
+            "start": 67,
+            "end": 93
+          },
+          "parent": "html"
+        },
+        {
+          "id": "verify",
+          "kind": "output",
+          "label": "核对并交付交互图",
+          "description": "检查输出文件和源码定位，说明关键路径与省略项。图中展示的是静态解读，分享前请核对嵌入的源码。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 42,
+            "end": 42
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "source",
+          "to": "mode"
+        },
+        {
+          "from": "mode",
+          "to": "author",
+          "label": "默认分析"
+        },
+        {
+          "from": "mode",
+          "to": "direct",
+          "label": "只看结构"
+        },
+        {
+          "from": "snapshot",
+          "to": "inspect"
+        },
+        {
+          "from": "inspect",
+          "to": "mapping"
+        },
+        {
+          "from": "mapping",
+          "to": "paths"
+        },
+        {
+          "from": "author",
+          "to": "check"
+        },
+        {
+          "from": "direct",
+          "to": "check"
+        },
+        {
+          "from": "outline",
+          "to": "merge"
+        },
+        {
+          "from": "merge",
+          "to": "guard"
+        },
+        {
+          "from": "check",
+          "to": "repair",
+          "label": "引用有误"
+        },
+        {
+          "from": "repair",
+          "to": "check",
+          "label": "重新校验"
+        },
+        {
+          "from": "check",
+          "to": "html",
+          "label": "通过"
+        },
+        {
+          "from": "payload",
+          "to": "template"
+        },
+        {
+          "from": "template",
+          "to": "save"
+        },
+        {
+          "from": "html",
+          "to": "verify"
+        }
+      ],
+      "scenarios": [
+        {
+          "label": "生成这张中文图",
+          "path": [
+            "source",
+            "mode",
+            "author",
+            "check",
+            "html",
+            "verify"
+          ]
+        },
+        {
+          "label": "只看自动提取的结构",
+          "path": [
+            "source",
+            "mode",
+            "direct",
+            "check",
+            "html",
+            "verify"
+          ]
+        },
+        {
+          "label": "修复源码行号错误",
+          "path": [
+            "source",
+            "mode",
+            "author",
+            "check",
+            "repair",
+            "check",
+            "html",
+            "verify"
+          ]
+        }
+      ]
+    },
+    "overview": {
+      "nodes": [
+        {
+          "id": "skill",
+          "kind": "skill",
+          "label": "SkillToGraph",
+          "description": "从一份 Skill 的指令和文件中还原实现逻辑，生成可离线阅读、可回到源码的交互图。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 6,
+            "end": 8
+          }
+        },
+        {
+          "id": "capture",
+          "kind": "group",
+          "label": "读取技能源码",
+          "description": "接收本地或公开仓库中的一份 Skill。文本仅用作分析依据。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 10,
+            "end": 14
+          }
+        },
+        {
+          "id": "local",
+          "kind": "input",
+          "label": "本地目录与 SKILL.md",
+          "description": "从路径或明确的技能名定位目标。多个候选目录需先确定一个。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 12,
+            "end": 12
+          },
+          "parent": "capture"
+        },
+        {
+          "id": "github",
+          "kind": "input",
+          "label": "公开 GitHub 仓库",
+          "description": "命令行接受本地目录、SKILL.md 和公开 GitHub 地址。可以指定仓库内具体的技能目录。",
+          "source": {
+            "file": "scripts/skill_to_graph.py",
+            "start": 16,
+            "end": 19
+          },
+          "parent": "capture"
+        },
+        {
+          "id": "privacy",
+          "kind": "rule",
+          "label": "源码和隐私",
+          "description": "快照只保存在本机。捕获时会遮盖一些常见凭据格式，仍需自行检查敏感内容。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 23,
+            "end": 23
+          },
+          "parent": "capture"
+        },
+        {
+          "id": "analysis",
+          "kind": "group",
+          "label": "理解实现逻辑",
+          "description": "支持 Agent 编写语义图谱和直接生成静态结构两种方式。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 25,
+            "end": 32
+          }
+        },
+        {
+          "id": "semantic",
+          "kind": "step",
+          "label": "语义分析",
+          "description": "Agent 区分入口、判断、工具调用和退出条件，拆分可展开的子步骤，保留失败路径。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 29,
+            "end": 31
+          },
+          "parent": "analysis"
+        },
+        {
+          "id": "automatic",
+          "kind": "script",
+          "label": "自动提取",
+          "description": "Python 解析 Markdown 和文件引用，生成可供替换的基础视图。适合先了解大致结构。",
+          "source": {
+            "file": "scripts/stg/analyze.py",
+            "start": 301,
+            "end": 333
+          },
+          "parent": "analysis"
+        },
+        {
+          "id": "views",
+          "kind": "group",
+          "label": "切换三种视图",
+          "description": "同一份技能从能力、执行逻辑和文件关系三个角度呈现。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 29,
+            "end": 32
+          }
+        },
+        {
+          "id": "overview",
+          "kind": "resource",
+          "label": "能力概览",
+          "description": "把相关能力归类，使用包含关系描述整体与局部。",
+          "source": {
+            "file": "references/graph.md",
+            "start": 45,
+            "end": 49
+          },
+          "parent": "views"
+        },
+        {
+          "id": "workflow",
+          "kind": "resource",
+          "label": "工作流程",
+          "description": "跟踪步骤、分支和失败处置。独立规范可以并列展示，无需为它们指定先后。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 29,
+            "end": 31
+          },
+          "parent": "views"
+        },
+        {
+          "id": "architecture",
+          "kind": "resource",
+          "label": "文件架构",
+          "description": "查看脚本、参考材料和其他文件的引用关系。仅凭引用无法断定某个脚本实际执行过。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 32,
+            "end": 32
+          },
+          "parent": "views"
+        },
+        {
+          "id": "explore",
+          "kind": "group",
+          "label": "探索图谱",
+          "description": "在图中逐步浏览场景，展开复杂步骤。节点与原文可以相互定位。",
+          "source": {
+            "file": "references/graph.md",
+            "start": 48,
+            "end": 51
+          }
+        },
+        {
+          "id": "steps",
+          "kind": "step",
+          "label": "跟随场景",
+          "description": "选择一条预设路径，用前进或后退逐步查看这条路径中的顶层节点。",
+          "source": {
+            "file": "assets/reader.js",
+            "start": 191,
+            "end": 223
+          },
+          "parent": "explore"
+        },
+        {
+          "id": "expand",
+          "kind": "group",
+          "label": "展开与折叠",
+          "description": "展开时用子节点替换外层步骤，保留入口和出口的连接。",
+          "source": {
+            "file": "references/graph.md",
+            "start": 50,
+            "end": 50
+          },
+          "parent": "explore"
+        },
+        {
+          "id": "jump",
+          "kind": "step",
+          "label": "从源码跳回节点",
+          "description": "点击源码面板里有关联的行号，可以返回对应的视图和节点。",
+          "source": {
+            "file": "assets/reader.js",
+            "start": 305,
+            "end": 322
+          },
+          "parent": "explore"
+        },
+        {
+          "id": "share",
+          "kind": "group",
+          "label": "交付与导出",
+          "description": "默认产物为一个离线 HTML。可按需求导出图像、Mermaid 或图谱数据。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 34,
+            "end": 42
+          }
+        },
+        {
+          "id": "export",
+          "kind": "output",
+          "label": "导出 SVG、Mermaid 或 JSON",
+          "description": "SVG 与 Mermaid 基于当前可见的图，JSON 保存完整的图谱数据。",
+          "source": {
+            "file": "assets/reader.js",
+            "start": 346,
+            "end": 358
+          },
+          "parent": "share"
+        },
+        {
+          "id": "redact",
+          "kind": "rule",
+          "label": "控制源码可见性",
+          "description": "公开分享或分析敏感项目时，可用 --no-source 关闭完整源码浏览，再检查图中的摘要与文件名。",
+          "source": {
+            "file": "SKILL.md",
+            "start": 40,
+            "end": 42
+          },
+          "parent": "share"
+        }
+      ],
+      "edges": [
+        {
+          "from": "skill",
+          "to": "capture",
+          "kind": "contains"
+        },
+        {
+          "from": "skill",
+          "to": "analysis",
+          "kind": "contains"
+        },
+        {
+          "from": "skill",
+          "to": "views",
+          "kind": "contains"
+        },
+        {
+          "from": "skill",
+          "to": "explore",
+          "kind": "contains"
+        },
+        {
+          "from": "skill",
+          "to": "share",
+          "kind": "contains"
+        }
+      ]
+    }
+  }
+}

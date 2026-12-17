@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillToGraph · 热门 Skill 交互图集</title>
+<meta name="description" content="用六张交互图读懂热门 Agent Skill。沿着一条具体路径，追踪判断条件、工具调用和背后的源码。">
+<meta property="og:title" content="SkillToGraph · 看懂一个 Skill 如何工作">
+<meta property="og:image" content="https://common-player.github.io/SkillToGraph/self.zh.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="browser" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="16" rx="3"/><path d="M2 8h20M6 5.6h.01M9 5.6h.01M12 11l7 4-3.6 1-2.1 3.7Z"/></symbol>
+  <symbol id="design" viewBox="0 0 24 24"><path d="m4 20 3-11 10-4 2 2-4 10Zm0 0 6-6M15 3l6 6"/><circle cx="11.5" cy="12.5" r="2"/></symbol>
+  <symbol id="conversation" viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM10 8a2 2 0 1 1 3 1.7L12 11M12 14h.01"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8v8l6-4Z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M12 2 2 12l10 10 10-10zM12 7v5m0 4h.01"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 10 8-4 8-10V6zM8 12l3 3 5-6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="translate" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M12 5c0 4-4 9-9 11M5 8q2 4 6 6M12 21l5-12 5 12M14 17h6"/></symbol>
+</svg>
+<header><div class="wrap nav">
+  <a class="brand" href="zh.html"><img src="mark.svg" alt="" width="34" height="34">SkillToGraph</a>
+  <nav>
+    <a href="#examples">热门案例</a>
+    <a href="self.zh.html">完整演示</a>
+    <a class="lang" href="index.html" lang="en"><svg><use href="#translate"/></svg>English</a>
+    <a class="repo" href="https://github.com/Common-Player/SkillToGraph">GitHub <svg><use href="#external"/></svg></a>
+  </nav>
+</div></header>
+<main>
+<section class="hero">
+ <div class="wrap intro">
+  <div class="pitch">
+    <h1>一张图看懂<br><em>Skill 怎么工作。</em></h1>
+    <p>把 SKILL.md 文件或 GitHub 目录变成交互图。沿着分支走一遍，展开关键步骤，直接回到对应的源码行。</p>
+    <div class="hero-actions">
+      <a class="primary" href="#examples">浏览热门案例 <svg><use href="#arrow"/></svg></a>
+      <a class="plain" href="https://github.com/Common-Player/SkillToGraph/releases/latest/download/skill-to-graph.zip"><svg><use href="#download"/></svg>下载技能包</a>
+    </div>
+    <div class="command"><code>npx skills add Common-Player/SkillToGraph --skill skill-to-graph</code><button id="copy-command" aria-label="复制安装命令" title="复制安装命令"><svg><use href="#copy"/></svg></button><span id="feedback" role="status"></span></div>
+  </div>
+  <div class="example" aria-label="Find Skills 示例">
+    <div class="preview-head"><span><i></i>路径预览</span><a href="maps/find-skills.zh.html">find-skills <svg><use href="#external"/></svg></a></div>
+    <div class="branch">
+      <div class="node input"><span><svg><use href="#conversation"/></svg></span>找一个代码审查技能</div>
+      <div class="stem"></div>
+      <div class="node choice"><span><svg><use href="#fork"/></svg></span>榜单里有合适的技能吗？</div>
+      <div class="fork">
+        <a href="maps/find-skills.zh.html?path=1"><b>有</b><div class="node review"><span><svg><use href="#check"/></svg></span>核实推荐依据</div></a>
+        <a href="maps/find-skills.zh.html?path=3"><b>没有</b><div class="node lookup"><span><svg><use href="#search"/></svg></span>按任务搜索</div></a>
+      </div>
+    </div>
+    <div class="hint">点击任一分支，查看完整推演。</div>
+  </div>
+ </div>
+</section>
+<section class="wrap collection" id="examples">
+  <div class="section-title"><h2>热门 Skill 图集</h2>
+  <span>安装量参考自 <a href="https://www.skills.sh/" target="_blank" rel="noreferrer">skills.sh</a> · 2026 年 12 月 17 日</span></div>
+  <div class="grid"><article style="--tone:#087969;--tint:#e1f6ee">
+    <div class="details"><span class="glyph"><svg><use href="#search"/></svg></span>
+    <a class="installs" href="https://www.skills.sh/vercel-labs/skills/find-skills" aria-label="Find Skills · 在 skills.sh 上查看安装量" title="在 skills.sh 上查看安装量" target="_blank" rel="noreferrer"><svg><use href="#download"/></svg>4.8M</a></div>
+    <div class="owner">vercel-labs/skills</div>
+    <h3><a href="maps/find-skills.zh.html">Find Skills</a></h3>
+    <p>什么时候只看榜单就能找到候选技能，省去命令行搜索？</p>
+    <div class="foot"><span>查看图谱</span><svg><use href="#arrow"/></svg></div>
+    </article>
+<article style="--tone:#3c5fb5;--tint:#e7efff">
+    <div class="details"><span class="glyph"><svg><use href="#browser"/></svg></span>
+    <a class="installs" href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser" aria-label="Agent Browser · 在 skills.sh 上查看安装量" title="在 skills.sh 上查看安装量" target="_blank" rel="noreferrer"><svg><use href="#download"/></svg>2.1M</a></div>
+    <div class="owner">vercel-labs/agent-browser</div>
+    <h3><a href="maps/agent-browser.zh.html">Agent Browser</a></h3>
+    <p>为什么局部更新后还能用原来的按钮编号，打开新页面后却可能失效？</p>
+    <div class="foot"><span>查看图谱</span><svg><use href="#arrow"/></svg></div>
+    </article>
+<article style="--tone:#b45632;--tint:#ffebe1">
+    <div class="details"><span class="glyph"><svg><use href="#design"/></svg></span>
+    <a class="installs" href="https://www.skills.sh/anthropics/skills/frontend-design" aria-label="Frontend Design · 在 skills.sh 上查看安装量" title="在 skills.sh 上查看安装量" target="_blank" rel="noreferrer"><svg><use href="#download"/></svg>1.3M</a></div>
+    <div class="owner">anthropics/skills</div>
+    <h3><a href="maps/frontend-design.zh.html">Frontend Design</a></h3>
+    <p>什么情况下，常见的卡片布局值得保留？</p>
+    <div class="foot"><span>查看图谱</span><svg><use href="#arrow"/></svg></div>
+    </article>
+<article style="--tone:#7553b5;--tint:#f0ebff">
+    <div class="details"><span class="glyph"><svg><use href="#conversation"/></svg></span>
+    <a class="installs" href="https://www.skills.sh/mattpocock/skills/grilling" aria-label="Grilling · 在 skills.sh 上查看安装量" title="在 skills.sh 上查看安装量" target="_blank" rel="noreferrer"><svg><use href="#download"/></svg>1.3M</a></div>
+    <div class="owner">mattpocock/skills</div>
+    <h3><a href="maps/grilling.zh.html">Grilling</a></h3>
+    <p>笔记应用还没决定要不要跨设备同步，现在就该讨论编辑冲突吗？</p>
+    <div class="foot"><span>查看图谱</span><svg><use href="#arrow"/></svg></div>
+    </article>
+<article style="--tone:#ac4975;--tint:#fbe9f2">
+    <div class="details"><span class="glyph"><svg><use href="#video"/></svg></span>
+    <a class="installs" href="https://www.skills.sh/remotion-dev/skills/remotion-best-practices" aria-label="Remotion Best Practices · 在 skills.sh 上查看安装量" title="在 skills.sh 上查看安装量" target="_blank" rel="noreferrer"><svg><use href="#download"/></svg>1.1M</a></div>
+    <div class="owner">remotion-dev/skills</div>
+    <h3><a href="maps/remotion-best-practices.zh.html">Remotion Best Practices</a></h3>
+    <p>已有项目里再做一段新视频，Remotion 会自动导出成文件吗？</p>
+    <div class="foot"><span>查看图谱</span><svg><use href="#arrow"/></svg></div>
+    </article>
+<article style="--tone:#126d91;--tint:#e1f3fb">
+    <div class="details"><span class="glyph"><svg><use href="#code"/></svg></span>
+    <a class="installs" href="https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices" aria-label="React Performance · 在 skills.sh 上查看安装量" title="在 skills.sh 上查看安装量" target="_blank" rel="noreferrer"><svg><use href="#download"/></svg>997.7K</a></div>
+    <div class="owner">vercel-labs/agent-skills</div>
+    <h3><a href="maps/vercel-react-best-practices.zh.html">React Performance</a></h3>
+    <p>获取用户资料，一定要等网站设置加载完吗？</p>
+    <div class="foot"><span>查看图谱</span><svg><use href="#arrow"/></svg></div>
+    </article></div>
+  <p class="note">图谱由本项目独立解读，每个节点都链接到指定版本的源码。虚线表示推断，路径根据指令绘制，未运行目标技能。</p>
+</section>
+<section class="wrap original">
+  <div><h2>对照源码读图</h2>
+    <p>两个自制案例内嵌完整源码。点击节点查看原始指令，也可以点击源码行号，跳回对应的图谱节点。</p>
+    <a href="release-notes.html">发布说明 · 英文 <svg><use href="#arrow"/></svg></a>
+    <a href="self.zh.html">SkillToGraph 自述 · 中文 <svg><use href="#arrow"/></svg></a>
+  </div>
+  <a href="self.zh.html" class="shot"><img loading="lazy" src="self.zh.png" width="720" height="450" alt="图谱与源码对照面板"></a>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#"><img src="mark.svg" alt="" width="24" height="24">SkillToGraph</a><a href="https://github.com/Common-Player/SkillToGraph/blob/main/README.zh-CN.md">使用说明 <svg><use href="#external"/></svg></a></footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "SkillToGraph"
+  short_description: "Explore a skill as an interactive, source-linked graph"
+  brand_color: "#087969"
+  default_prompt: "Use $skill-to-graph to visualize this skill and show how its decisions relate to source lines."

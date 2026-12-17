@@ -1,0 +1,672 @@
+{
+  "slug": "remotion-best-practices",
+  "repo": "remotion-dev/skills",
+  "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+  "path": "skills/remotion-best-practices",
+  "en": {
+    "title": "Remotion Best Practices",
+    "description": "Follow a new composition from a folder check to a live Studio preview. See what changes when the user asks for an MP4.",
+    "question": "If I ask for a new video in an existing project, will Remotion export it automatically?",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "request",
+            "kind": "input",
+            "label": "New video request",
+            "description": "A request for a fresh composition goes to the creation guide even when the user already has a working Remotion project.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 13,
+              "end": 19
+            }
+          },
+          {
+            "id": "exists",
+            "kind": "decision",
+            "label": "Project already set up?",
+            "description": "An existing project provides the starting point. Only a new project needs the setup tool.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 10,
+              "end": 16
+            }
+          },
+          {
+            "id": "setup",
+            "kind": "tool",
+            "label": "Set up a project",
+            "description": "Check that Node.js and Git are available. Choose a safe location for the new files. If dependency installation fails during setup, retry it inside the project.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 13,
+              "end": 38
+            }
+          },
+          {
+            "id": "preview",
+            "kind": "tool",
+            "label": "Open Studio first",
+            "description": "Once the project can run, start the live preview before editing the composition. Keep it available so the user can steer changes as they appear.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 40,
+              "end": 42
+            }
+          },
+          {
+            "id": "compose",
+            "kind": "step",
+            "label": "Build the composition",
+            "description": "Use React to lay out the video. For a timeline, give clips separate elements so the user can still edit them independently in Studio.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 44,
+              "end": 65
+            }
+          },
+          {
+            "id": "explicit",
+            "kind": "decision",
+            "label": "Export requested?",
+            "description": "Check whether the user specifically wants a rendered file. A request to create a composition can be satisfied by the editable preview.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 86,
+              "end": 91
+            }
+          },
+          {
+            "id": "review",
+            "kind": "output",
+            "label": "Keep the live preview",
+            "description": "Leave Studio available for feedback. The user can inspect the current result without waiting for a file export.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 40,
+              "end": 42
+            }
+          },
+          {
+            "id": "export",
+            "kind": "output",
+            "label": "Render the file",
+            "description": "An explicit MP4 request qualifies. The user can render in Studio, or the agent can use the rendering guide for command-line options.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 88,
+              "end": 99
+            }
+          },
+          {
+            "id": "contents",
+            "kind": "decision",
+            "label": "Files to preserve?",
+            "description": "Inspect hidden entries too. A Git directory or environment file counts as work to preserve, even if the folder looks empty.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 16,
+              "end": 22
+            },
+            "parent": "setup"
+          },
+          {
+            "id": "here",
+            "kind": "tool",
+            "label": "Use this folder",
+            "description": "Use the current directory when empty. If only disposable system metadata is present, remove just that metadata before setup.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 18,
+              "end": 28
+            },
+            "parent": "setup"
+          },
+          {
+            "id": "separate",
+            "kind": "tool",
+            "label": "Use a subfolder",
+            "description": "Place the new project under a fresh directory and switch to it. The existing contents stay in their original location.",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 30,
+              "end": 38
+            },
+            "parent": "setup"
+          }
+        ],
+        "edges": [
+          {
+            "from": "request",
+            "to": "exists"
+          },
+          {
+            "from": "exists",
+            "to": "setup",
+            "label": "No"
+          },
+          {
+            "from": "exists",
+            "to": "preview",
+            "label": "Yes"
+          },
+          {
+            "from": "setup",
+            "to": "preview"
+          },
+          {
+            "from": "preview",
+            "to": "compose"
+          },
+          {
+            "from": "compose",
+            "to": "explicit",
+            "kind": "inferred"
+          },
+          {
+            "from": "explicit",
+            "to": "review",
+            "label": "No"
+          },
+          {
+            "from": "explicit",
+            "to": "export",
+            "label": "Yes"
+          },
+          {
+            "from": "contents",
+            "to": "here",
+            "label": "No"
+          },
+          {
+            "from": "contents",
+            "to": "separate",
+            "label": "Yes"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "Preview a new project",
+            "path": [
+              "request",
+              "exists",
+              "setup",
+              "preview",
+              "compose",
+              "explicit",
+              "review"
+            ]
+          },
+          {
+            "label": "Reuse a project for MP4",
+            "path": [
+              "request",
+              "exists",
+              "preview",
+              "compose",
+              "explicit",
+              "export"
+            ]
+          },
+          {
+            "label": "Edit in an existing project",
+            "path": [
+              "request",
+              "exists",
+              "preview",
+              "compose",
+              "explicit",
+              "review"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "route",
+            "kind": "skill",
+            "label": "Route video requests",
+            "description": "The entry point selects specialist guidance for the task at hand. A single request can involve several guides.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 3,
+              "end": 3
+            }
+          },
+          {
+            "id": "create",
+            "kind": "group",
+            "label": "Project and composition",
+            "description": "A new video needs the creation guide. Writing its components also brings in the React guidance.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 13,
+              "end": 23
+            }
+          },
+          {
+            "id": "media",
+            "kind": "group",
+            "label": "Maps and footage",
+            "description": "Route animations have their own guide. Browser media operations and separating a subject from its background use different guides.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 39
+            }
+          },
+          {
+            "id": "studio",
+            "kind": "tool",
+            "label": "Editable preview",
+            "description": "Studio gives users a place to see changes and adjust the composition. The interactivity guide explains how to keep the controls available.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 41,
+              "end": 47
+            }
+          },
+          {
+            "id": "deliver",
+            "kind": "output",
+            "label": "Export options",
+            "description": "Depending on the requested deliverable, the rendering guide covers a movie, a single image or an editable timeline for another editor.",
+            "source": {
+              "file": "remotion-render/REFERENCE.md",
+              "start": 3,
+              "end": 3
+            }
+          },
+          {
+            "id": "product",
+            "kind": "group",
+            "label": "App integration",
+            "description": "For a video feature inside a product, the application guide covers playback and where rendering runs.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 105,
+              "end": 107
+            }
+          },
+          {
+            "id": "support",
+            "kind": "resource",
+            "label": "Project support",
+            "description": "Separate references cover API details, licensing questions and package upgrades.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 109,
+              "end": 119
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "route",
+            "to": "create",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "media",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "studio",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "deliver",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "product",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "support",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  },
+  "zh": {
+    "title": "Remotion 最佳实践",
+    "description": "从检查项目目录到打开 Studio 实时预览，沿着新建视频的流程，看看用户明确要求 MP4 后会多出哪一步。",
+    "question": "已有项目里再做一段新视频，Remotion 会自动导出成文件吗？",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "request",
+            "kind": "input",
+            "label": "收到新视频需求",
+            "description": "用户想制作一段新视频时，即使已有可用的 Remotion 项目，也要先查看创作指南。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 13,
+              "end": 19
+            }
+          },
+          {
+            "id": "exists",
+            "kind": "decision",
+            "label": "已有 Remotion 项目吗？",
+            "description": "已有项目可以直接沿用。首次建立项目时才需要运行初始化工具。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 10,
+              "end": 16
+            }
+          },
+          {
+            "id": "setup",
+            "kind": "tool",
+            "label": "初始化项目",
+            "description": "先检查 Node.js 和 Git 是否可用，再决定把新文件放在哪里。如果初始化时安装依赖失败，进入项目目录重新安装。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 13,
+              "end": 38
+            }
+          },
+          {
+            "id": "preview",
+            "kind": "tool",
+            "label": "先打开 Studio",
+            "description": "项目可以运行后，先打开实时预览，再编辑视频。让预览窗口一直开着，用户就能边看边提意见。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 40,
+              "end": 42
+            }
+          },
+          {
+            "id": "compose",
+            "kind": "step",
+            "label": "编写视频合成",
+            "description": "用 React 安排视频画面。如果要组织多段素材，就为需要单独编辑的片段创建独立元素，让用户能在 Studio 里分别调整。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 44,
+              "end": 65
+            }
+          },
+          {
+            "id": "explicit",
+            "kind": "decision",
+            "label": "明确要求导出了吗？",
+            "description": "确认用户是否点名要导出文件。若用户只是要做好合成，保留可编辑的预览就能满足需求。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 86,
+              "end": 91
+            }
+          },
+          {
+            "id": "review",
+            "kind": "output",
+            "label": "保留实时预览",
+            "description": "保持 Studio 打开，方便用户检查当前效果并继续反馈，省去等待导出的时间。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 40,
+              "end": 42
+            }
+          },
+          {
+            "id": "export",
+            "kind": "output",
+            "label": "渲染成文件",
+            "description": "用户明确要 MP4 时就可以渲染。可在 Studio 里操作，也可以参照渲染指南选择命令行参数。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 88,
+              "end": 99
+            }
+          },
+          {
+            "id": "contents",
+            "kind": "decision",
+            "label": "目录中有要保留的文件吗？",
+            "description": "检查目录时也要看隐藏项。即使表面上是空目录，只要存在版本库或环境配置，就有需要保留的内容。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 16,
+              "end": 22
+            },
+            "parent": "setup"
+          },
+          {
+            "id": "here",
+            "kind": "tool",
+            "label": "在当前目录创建",
+            "description": "目录为空时可以直接在这里创建。若只有可丢弃的系统元数据，先只清理这些元数据。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 18,
+              "end": 28
+            },
+            "parent": "setup"
+          },
+          {
+            "id": "separate",
+            "kind": "tool",
+            "label": "另建子目录",
+            "description": "为新项目单独创建一个子目录，并切换进去工作。原目录里已有的内容保持原样。",
+            "source": {
+              "file": "remotion-create/REFERENCE.md",
+              "start": 30,
+              "end": 38
+            },
+            "parent": "setup"
+          }
+        ],
+        "edges": [
+          {
+            "from": "request",
+            "to": "exists"
+          },
+          {
+            "from": "exists",
+            "to": "setup",
+            "label": "没有"
+          },
+          {
+            "from": "exists",
+            "to": "preview",
+            "label": "已有"
+          },
+          {
+            "from": "setup",
+            "to": "preview"
+          },
+          {
+            "from": "preview",
+            "to": "compose"
+          },
+          {
+            "from": "compose",
+            "to": "explicit",
+            "kind": "inferred"
+          },
+          {
+            "from": "explicit",
+            "to": "review",
+            "label": "未要求"
+          },
+          {
+            "from": "explicit",
+            "to": "export",
+            "label": "已要求"
+          },
+          {
+            "from": "contents",
+            "to": "here",
+            "label": "没有"
+          },
+          {
+            "from": "contents",
+            "to": "separate",
+            "label": "有"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "新建项目并预览",
+            "path": [
+              "request",
+              "exists",
+              "setup",
+              "preview",
+              "compose",
+              "explicit",
+              "review"
+            ]
+          },
+          {
+            "label": "复用项目导出 MP4",
+            "path": [
+              "request",
+              "exists",
+              "preview",
+              "compose",
+              "explicit",
+              "export"
+            ]
+          },
+          {
+            "label": "在已有项目中预览",
+            "path": [
+              "request",
+              "exists",
+              "preview",
+              "compose",
+              "explicit",
+              "review"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "route",
+            "kind": "skill",
+            "label": "按需求选择指南",
+            "description": "入口根据当前任务选择专项指南。一个需求可能同时涉及多份指南。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 3,
+              "end": 3
+            }
+          },
+          {
+            "id": "create",
+            "kind": "group",
+            "label": "项目与合成",
+            "description": "制作新视频要用到创作指南，编写组件时还需要参考 React 相关规则。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 13,
+              "end": 23
+            }
+          },
+          {
+            "id": "media",
+            "kind": "group",
+            "label": "地图与视频素材",
+            "description": "地图路线动画有专门的指南。在浏览器中处理素材和分离主体背景也各有对应的指南。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 39
+            }
+          },
+          {
+            "id": "studio",
+            "kind": "tool",
+            "label": "可编辑预览",
+            "description": "用户可以在 Studio 中查看变化并调整合成。交互指南说明如何保留可编辑的控件。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 41,
+              "end": 47
+            }
+          },
+          {
+            "id": "deliver",
+            "kind": "output",
+            "label": "导出方式",
+            "description": "根据用户要交付的内容，可以查看导出视频、单帧图片或可在其他剪辑软件中编辑的时间线的说明。",
+            "source": {
+              "file": "remotion-render/REFERENCE.md",
+              "start": 3,
+              "end": 3
+            }
+          },
+          {
+            "id": "product",
+            "kind": "group",
+            "label": "接入应用",
+            "description": "若要在产品里加入视频功能，可查看应用指南，选择播放器和渲染环境。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 105,
+              "end": 107
+            }
+          },
+          {
+            "id": "support",
+            "kind": "resource",
+            "label": "项目维护",
+            "description": "查询 API、了解许可信息和升级依赖包各有专门的参考资料。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 109,
+              "end": 119
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "route",
+            "to": "create",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "media",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "studio",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "deliver",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "product",
+            "kind": "contains"
+          },
+          {
+            "from": "route",
+            "to": "support",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  }
+}

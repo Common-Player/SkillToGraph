@@ -1,0 +1,796 @@
+{
+  "slug": "frontend-design",
+  "repo": "anthropics/skills",
+  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "path": "skills/frontend-design",
+  "en": {
+    "title": "Frontend Design",
+    "description": "Follow a design brief from the first visual choices to a working page, including the point where a draft needs another pass.",
+    "question": "When should a designer keep a familiar card layout?",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "subject",
+            "kind": "input",
+            "label": "Identify the subject",
+            "description": "Find out what the page is for and who will use it. If the brief leaves this open, propose a specific audience and task and get agreement before designing.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 11,
+              "end": 13
+            }
+          },
+          {
+            "id": "choice",
+            "kind": "decision",
+            "label": "Who chose this style?",
+            "description": "Check each visual choice separately. The client may have picked the layout while leaving color and type to the designer.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 45,
+              "end": 45
+            }
+          },
+          {
+            "id": "fixed",
+            "kind": "rule",
+            "label": "Keep the requested look",
+            "description": "If a client explicitly asks for a grid of repeated cards, keep that structure. Familiarity alone is no reason to discard a requested feature.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 41,
+              "end": 45
+            }
+          },
+          {
+            "id": "open",
+            "kind": "step",
+            "label": "Draw from the subject",
+            "description": "For choices left open, look at the materials, language and imagery of this product. They can suggest an idea that would feel out of place on another site.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 13,
+              "end": 17
+            }
+          },
+          {
+            "id": "plan",
+            "kind": "group",
+            "label": "Sketch the direction",
+            "description": "Make a compact design proposal before touching the implementation. Expand to inspect the decisions that the proposal needs to settle.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 51
+            }
+          },
+          {
+            "id": "palette",
+            "kind": "step",
+            "label": "Give colors a role",
+            "description": "Specify four to six core colors by name and hex code. A useful name tells the implementer where the color belongs.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 48
+            },
+            "parent": "plan"
+          },
+          {
+            "id": "type",
+            "kind": "step",
+            "label": "Assign typefaces",
+            "description": "Pick the fonts and state where each appears, such as a compact face for data and a wider one for titles.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 49
+            },
+            "parent": "plan"
+          },
+          {
+            "id": "layout",
+            "kind": "step",
+            "label": "Compare page sketches",
+            "description": "Try alternate arrangements in plain text, describe their alignment and explain what gives the selected layout its character.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 50,
+              "end": 51
+            },
+            "parent": "plan"
+          },
+          {
+            "id": "test",
+            "kind": "decision",
+            "label": "Could this fit any brief?",
+            "description": "Imagine a similar commission. Check whether the parts you were free to design would look exactly the same there.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 53,
+              "end": 53
+            }
+          },
+          {
+            "id": "refine",
+            "kind": "step",
+            "label": "Revise the generic part",
+            "description": "Change the interchangeable element. Explain the reason and check that the revised plan now fits the intended subject before coding.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 53,
+              "end": 53
+            }
+          },
+          {
+            "id": "build",
+            "kind": "output",
+            "label": "Build and inspect the UI",
+            "description": "Use the approved direction in code. Keep testing the page as it takes shape and examine screenshots when the tools allow it.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 53,
+              "end": 59
+            }
+          },
+          {
+            "id": "css",
+            "kind": "rule",
+            "label": "Check style conflicts",
+            "description": "Inspect spacing where layout rules and component selectors compete. A more specific CSS selector can change the intended gap.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 55,
+              "end": 55
+            },
+            "parent": "build"
+          },
+          {
+            "id": "access",
+            "kind": "rule",
+            "label": "Test everyday use",
+            "description": "Check narrow screens, keyboard focus and reduced-motion preferences while the design is still easy to adjust.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 59,
+              "end": 59
+            },
+            "parent": "build"
+          },
+          {
+            "id": "restraint",
+            "kind": "rule",
+            "label": "Protect the focal point",
+            "description": "Look at the page as a whole. Remove competing ornament so that the strongest visual element gets the attention it deserves.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 59,
+              "end": 59
+            },
+            "parent": "build"
+          }
+        ],
+        "edges": [
+          {
+            "from": "subject",
+            "to": "choice"
+          },
+          {
+            "from": "choice",
+            "to": "fixed",
+            "label": "Client specified"
+          },
+          {
+            "from": "choice",
+            "to": "open",
+            "label": "Designer decides"
+          },
+          {
+            "from": "fixed",
+            "to": "plan"
+          },
+          {
+            "from": "open",
+            "to": "plan"
+          },
+          {
+            "from": "plan",
+            "to": "test"
+          },
+          {
+            "from": "test",
+            "to": "refine",
+            "label": "Too generic"
+          },
+          {
+            "from": "test",
+            "to": "build",
+            "label": "Fits this brief"
+          },
+          {
+            "from": "refine",
+            "to": "build",
+            "label": "After review"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "Keep a requested card grid",
+            "path": [
+              "subject",
+              "choice",
+              "fixed",
+              "plan",
+              "test",
+              "build"
+            ]
+          },
+          {
+            "label": "Explore a new visual direction",
+            "path": [
+              "subject",
+              "choice",
+              "open",
+              "plan",
+              "test",
+              "build"
+            ]
+          },
+          {
+            "label": "Rework a generic draft",
+            "path": [
+              "subject",
+              "choice",
+              "open",
+              "plan",
+              "test",
+              "refine",
+              "build"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "skill",
+            "kind": "skill",
+            "label": "Design for one product",
+            "description": "Give a site an identity that belongs to its content and audience. The same reasoning applies to a new page or a redesign.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 3,
+              "end": 9
+            }
+          },
+          {
+            "id": "hero",
+            "kind": "step",
+            "label": "Set the opening scene",
+            "description": "Choose the best way to introduce the subject. A music tool might invite visitors to play a short excerpt as soon as they arrive.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 17,
+              "end": 17
+            }
+          },
+          {
+            "id": "reading",
+            "kind": "group",
+            "label": "Shape the reading rhythm",
+            "description": "Font choice, size and the width of the text column all affect how a page reads.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 19,
+              "end": 23
+            }
+          },
+          {
+            "id": "font",
+            "kind": "rule",
+            "label": "Pick a type system",
+            "description": "One family can handle the whole page. If a second family helps, make its different role easy to see.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 19,
+              "end": 21
+            },
+            "parent": "reading"
+          },
+          {
+            "id": "measure",
+            "kind": "rule",
+            "label": "Set a readable line width",
+            "description": "Start with fewer than 80 characters per line for Latin text. Allow more breathing room between lines for a serif body face.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 23,
+              "end": 23
+            },
+            "parent": "reading"
+          },
+          {
+            "id": "structure",
+            "kind": "rule",
+            "label": "Show real relationships",
+            "description": "Reserve numbers for items whose order matters. A border or divider should also tell the reader how the content is organized.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 30
+            }
+          },
+          {
+            "id": "motion",
+            "kind": "rule",
+            "label": "Explain changes with motion",
+            "description": "A short transition can clarify what opened after a tap. Save automatic animation for a moment that needs special attention.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 32,
+              "end": 32
+            }
+          },
+          {
+            "id": "writing",
+            "kind": "group",
+            "label": "Guide the next action",
+            "description": "A reader should understand what an action will do and how to continue if it fails.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 63,
+              "end": 71
+            }
+          },
+          {
+            "id": "verbs",
+            "kind": "rule",
+            "label": "Name the outcome",
+            "description": "Choose a concrete verb for an action and keep that vocabulary in the confirmation that follows.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 65,
+              "end": 67
+            },
+            "parent": "writing"
+          },
+          {
+            "id": "empty",
+            "kind": "rule",
+            "label": "Offer a way forward",
+            "description": "An empty view can suggest a first action. An error should help someone identify the problem and recover.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 69,
+              "end": 69
+            },
+            "parent": "writing"
+          }
+        ],
+        "edges": [
+          {
+            "from": "skill",
+            "to": "hero",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "reading",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "structure",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "motion",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "writing",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  },
+  "zh": {
+    "title": "前端视觉设计",
+    "description": "跟着一份设计需求走到页面实现，看看哪些选择要保留，哪些地方需要重做。",
+    "question": "什么情况下，常见的卡片布局值得保留？",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "subject",
+            "kind": "input",
+            "label": "明确设计对象",
+            "description": "先明确页面服务谁、要完成什么任务。需求中缺少产品背景时，先提出一个具体设想，和委托方确认后再开始设计。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 11,
+              "end": 13
+            }
+          },
+          {
+            "id": "choice",
+            "kind": "decision",
+            "label": "这个风格是谁定的？",
+            "description": "逐项判断需求约束。委托方可能已经选定布局，同时把配色和字体留给设计者。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 45,
+              "end": 45
+            }
+          },
+          {
+            "id": "fixed",
+            "kind": "rule",
+            "label": "保留指定的风格",
+            "description": "委托方明确要求用重复排列的卡片时，就保留这种结构。即使这种布局很常见，也要尊重明确的要求。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 41,
+              "end": 45
+            }
+          },
+          {
+            "id": "open",
+            "kind": "step",
+            "label": "从主题中寻找灵感",
+            "description": "在可以自由发挥的部分，观察这个行业的材质、用语和图像，从中找出专属于这个产品的视觉线索。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 13,
+              "end": 17
+            }
+          },
+          {
+            "id": "plan",
+            "kind": "group",
+            "label": "勾勒视觉方案",
+            "description": "写代码前先做一份简短的设计提案。展开查看方案里需要明确的几项选择。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 51
+            }
+          },
+          {
+            "id": "palette",
+            "kind": "step",
+            "label": "给颜色分配用途",
+            "description": "列出四到六种基础色，写明名称和十六进制色值。名称可以直接说明颜色的用途。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 48
+            },
+            "parent": "plan"
+          },
+          {
+            "id": "type",
+            "kind": "step",
+            "label": "确定字体分工",
+            "description": "选定字体并说明用途，例如用紧凑字形显示数据，用较宽的字形做标题。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 49
+            },
+            "parent": "plan"
+          },
+          {
+            "id": "layout",
+            "kind": "step",
+            "label": "比较布局草图",
+            "description": "用字符草图比较不同的内容排列，注明对齐方式，说明入选方案最有辨识度的地方。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 50,
+              "end": 51
+            },
+            "parent": "plan"
+          },
+          {
+            "id": "test",
+            "kind": "decision",
+            "label": "换个项目也能照搬吗？",
+            "description": "想象另一份同类委托，检查那些可以自由决定的部分，换到另一个项目是否仍会原样出现。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 53,
+              "end": 53
+            }
+          },
+          {
+            "id": "refine",
+            "kind": "step",
+            "label": "重做缺乏辨识度的部分",
+            "description": "替换那处可以随意套用的设计，说明改动原因。确认修订方案贴合主题后再进入开发。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 53,
+              "end": 53
+            }
+          },
+          {
+            "id": "build",
+            "kind": "output",
+            "label": "实现并检查页面",
+            "description": "按确认后的方案编写界面，边做边检查实际效果。条件允许时用截图复核。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 53,
+              "end": 59
+            }
+          },
+          {
+            "id": "css",
+            "kind": "rule",
+            "label": "排查样式冲突",
+            "description": "重点检查布局规则与组件样式叠加的位置。选择器优先级差异可能改变原定间距。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 55,
+              "end": 55
+            },
+            "parent": "build"
+          },
+          {
+            "id": "access",
+            "kind": "rule",
+            "label": "检查手机和键盘操作",
+            "description": "实现过程中检查窄屏布局、键盘焦点是否清楚，以及界面能否尊重用户减少动效的偏好。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 59,
+              "end": 59
+            },
+            "parent": "build"
+          },
+          {
+            "id": "restraint",
+            "kind": "rule",
+            "label": "突出视觉焦点",
+            "description": "通看整个页面，删掉分散注意力的装饰，让最重要的视觉元素自然成为焦点。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 59,
+              "end": 59
+            },
+            "parent": "build"
+          }
+        ],
+        "edges": [
+          {
+            "from": "subject",
+            "to": "choice"
+          },
+          {
+            "from": "choice",
+            "to": "fixed",
+            "label": "需求已指定"
+          },
+          {
+            "from": "choice",
+            "to": "open",
+            "label": "可以自由选"
+          },
+          {
+            "from": "fixed",
+            "to": "plan"
+          },
+          {
+            "from": "open",
+            "to": "plan"
+          },
+          {
+            "from": "plan",
+            "to": "test"
+          },
+          {
+            "from": "test",
+            "to": "refine",
+            "label": "过于通用"
+          },
+          {
+            "from": "test",
+            "to": "build",
+            "label": "贴合主题"
+          },
+          {
+            "from": "refine",
+            "to": "build",
+            "label": "复核通过"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "保留客户指定的卡片布局",
+            "path": [
+              "subject",
+              "choice",
+              "fixed",
+              "plan",
+              "test",
+              "build"
+            ]
+          },
+          {
+            "label": "从主题出发设计新风格",
+            "path": [
+              "subject",
+              "choice",
+              "open",
+              "plan",
+              "test",
+              "build"
+            ]
+          },
+          {
+            "label": "修改千篇一律的初稿",
+            "path": [
+              "subject",
+              "choice",
+              "open",
+              "plan",
+              "test",
+              "refine",
+              "build"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "skill",
+            "kind": "skill",
+            "label": "围绕产品设计界面",
+            "description": "根据内容和受众塑造产品自己的视觉特征，新建页面和改版都能使用。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 3,
+              "end": 9
+            }
+          },
+          {
+            "id": "hero",
+            "kind": "step",
+            "label": "设计首屏",
+            "description": "选择最能让人理解产品的开场方式。例如，音乐工具可以让访客在首屏直接试听一段作品。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 17,
+              "end": 17
+            }
+          },
+          {
+            "id": "reading",
+            "kind": "group",
+            "label": "安排阅读节奏",
+            "description": "字体、字号与正文栏宽度会共同影响阅读体验。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 19,
+              "end": 23
+            }
+          },
+          {
+            "id": "font",
+            "kind": "rule",
+            "label": "规划字体体系",
+            "description": "一套字体也能承担整页排版。要引入第二套时，确保读者能看出它的用途差异。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 19,
+              "end": 21
+            },
+            "parent": "reading"
+          },
+          {
+            "id": "measure",
+            "kind": "rule",
+            "label": "控制正文行宽",
+            "description": "拉丁文字可先按每行少于 80 个字符排版。正文使用衬线字体时，适当放宽行距。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 23,
+              "end": 23
+            },
+            "parent": "reading"
+          },
+          {
+            "id": "structure",
+            "kind": "rule",
+            "label": "用结构传递信息",
+            "description": "只给顺序有意义的内容编号。边框与分隔线也应当帮助读者理解内容的组织方式。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 30,
+              "end": 30
+            }
+          },
+          {
+            "id": "motion",
+            "kind": "rule",
+            "label": "用动效解释变化",
+            "description": "点击后用短动效说明哪里展开了。只有确实需要引导视线的时刻，才考虑自动播放的动画。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 32,
+              "end": 32
+            }
+          },
+          {
+            "id": "writing",
+            "kind": "group",
+            "label": "用文案引导操作",
+            "description": "让用户在点击前知道结果，在操作失败时知道下一步怎么办。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 63,
+              "end": 71
+            }
+          },
+          {
+            "id": "verbs",
+            "kind": "rule",
+            "label": "写明操作结果",
+            "description": "按钮使用能说明结果的动词，后续确认信息沿用相同的说法。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 65,
+              "end": 67
+            },
+            "parent": "writing"
+          },
+          {
+            "id": "empty",
+            "kind": "rule",
+            "label": "给出下一步建议",
+            "description": "空白页可以邀请用户完成第一步。操作失败时，说明问题出在哪里、怎样恢复。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 69,
+              "end": 69
+            },
+            "parent": "writing"
+          }
+        ],
+        "edges": [
+          {
+            "from": "skill",
+            "to": "hero",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "reading",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "structure",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "motion",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "writing",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  }
+}

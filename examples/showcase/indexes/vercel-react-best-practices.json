@@ -1,0 +1,1222 @@
+{
+  "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/",
+  "fingerprint": "d1ca190c4fb42aa4623b82c6306d5328206cb948a94c58137142c59964e8a967",
+  "lines": {
+    "SKILL.md": 149,
+    "README.md": 123,
+    "REFERENCE.md": 3810,
+    "metadata.json": 15,
+    "rules/_sections.md": 46,
+    "rules/_template.md": 28,
+    "rules/advanced-effect-event-deps.md": 56,
+    "rules/advanced-event-handler-refs.md": 55,
+    "rules/advanced-init-once.md": 42,
+    "rules/advanced-use-latest.md": 39,
+    "rules/async-api-routes.md": 38,
+    "rules/async-cheap-condition-before-await.md": 37,
+    "rules/async-defer-await.md": 82,
+    "rules/async-dependencies.md": 51,
+    "rules/async-parallel.md": 28,
+    "rules/async-suspense-boundaries.md": 99,
+    "rules/bundle-analyzable-paths.md": 63,
+    "rules/bundle-barrel-imports.md": 60,
+    "rules/bundle-conditional.md": 31,
+    "rules/bundle-defer-third-party.md": 49,
+    "rules/bundle-dynamic-imports.md": 35,
+    "rules/bundle-preload.md": 50,
+    "rules/client-event-listeners.md": 74,
+    "rules/client-localstorage-schema.md": 71,
+    "rules/client-passive-event-listeners.md": 48,
+    "rules/client-swr-dedup.md": 56,
+    "rules/js-batch-dom-css.md": 107,
+    "rules/js-cache-function-results.md": 80,
+    "rules/js-cache-property-access.md": 28,
+    "rules/js-cache-storage.md": 70,
+    "rules/js-combine-iterations.md": 32,
+    "rules/js-early-exit.md": 50,
+    "rules/js-flatmap-filter.md": 60,
+    "rules/js-hoist-regexp.md": 45,
+    "rules/js-index-maps.md": 37,
+    "rules/js-length-check-first.md": 49,
+    "rules/js-min-max-loop.md": 82,
+    "rules/js-request-idle-callback.md": 105,
+    "rules/js-set-map-lookups.md": 24,
+    "rules/js-tosorted-immutable.md": 57,
+    "rules/rendering-activity.md": 26,
+    "rules/rendering-animate-svg-wrapper.md": 47,
+    "rules/rendering-conditional-render.md": 40,
+    "rules/rendering-content-visibility.md": 38,
+    "rules/rendering-hoist-jsx.md": 46,
+    "rules/rendering-hydration-no-flicker.md": 82,
+    "rules/rendering-hydration-suppress-warning.md": 30,
+    "rules/rendering-resource-hints.md": 85,
+    "rules/rendering-script-defer-async.md": 68,
+    "rules/rendering-svg-precision.md": 28,
+    "rules/rendering-usetransition-loading.md": 75,
+    "rules/rerender-defer-reads.md": 39,
+    "rules/rerender-dependencies.md": 45,
+    "rules/rerender-derived-state-no-effect.md": 40,
+    "rules/rerender-derived-state.md": 29,
+    "rules/rerender-functional-setstate.md": 74,
+    "rules/rerender-lazy-state-init.md": 58,
+    "rules/rerender-memo-with-default-value.md": 38,
+    "rules/rerender-memo.md": 44,
+    "rules/rerender-move-effect-to-event.md": 45,
+    "rules/rerender-no-inline-components.md": 82,
+    "rules/rerender-simple-expression-in-memo.md": 35,
+    "rules/rerender-split-combined-hooks.md": 64,
+    "rules/rerender-transitions.md": 40,
+    "rules/rerender-use-deferred-value.md": 59,
+    "rules/rerender-use-ref-transient-values.md": 73,
+    "rules/server-after-nonblocking.md": 73,
+    "rules/server-cache-lru.md": 41,
+    "rules/server-cache-react.md": 76,
+    "rules/server-dedup-props.md": 65,
+    "rules/server-hoist-static-io.md": 149,
+    "rules/server-no-shared-module-state.md": 50,
+    "rules/server-parallel-fetching.md": 83,
+    "rules/server-parallel-nested-fetching.md": 34,
+    "rules/server-serialization.md": 38
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SKILL.md",
+        "kind": "skill",
+        "description": "",
+        "source": {
+          "file": "SKILL.md",
+          "start": 1,
+          "end": 149
+        }
+      },
+      {
+        "id": "n2",
+        "label": "./",
+        "kind": "group",
+        "description": "3 files",
+        "source": {
+          "file": "README.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n3",
+        "label": "README.md",
+        "kind": "file",
+        "description": "README.md · 123 lines",
+        "source": {
+          "file": "README.md",
+          "start": 1,
+          "end": 123
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n4",
+        "label": "REFERENCE.md",
+        "kind": "file",
+        "description": "REFERENCE.md · 3810 lines",
+        "source": {
+          "file": "REFERENCE.md",
+          "start": 1,
+          "end": 3810
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n5",
+        "label": "metadata.json",
+        "kind": "resource",
+        "description": "metadata.json · 15 lines",
+        "source": {
+          "file": "metadata.json",
+          "start": 1,
+          "end": 15
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n6",
+        "label": "rules/",
+        "kind": "group",
+        "description": "71 files",
+        "source": {
+          "file": "rules/_sections.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n7",
+        "label": "Files 1–6",
+        "kind": "group",
+        "description": "rules/_sections.md … rules/advanced-use-latest.md",
+        "source": {
+          "file": "rules/_sections.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n8",
+        "label": "_sections.md",
+        "kind": "file",
+        "description": "rules/_sections.md · 46 lines",
+        "source": {
+          "file": "rules/_sections.md",
+          "start": 1,
+          "end": 46
+        },
+        "parent": "n7"
+      },
+      {
+        "id": "n9",
+        "label": "_template.md",
+        "kind": "file",
+        "description": "rules/_template.md · 28 lines",
+        "source": {
+          "file": "rules/_template.md",
+          "start": 1,
+          "end": 28
+        },
+        "parent": "n7"
+      },
+      {
+        "id": "n10",
+        "label": "advanced-effect-event-deps.md",
+        "kind": "file",
+        "description": "rules/advanced-effect-event-deps.md · 56 lines",
+        "source": {
+          "file": "rules/advanced-effect-event-deps.md",
+          "start": 1,
+          "end": 56
+        },
+        "parent": "n7"
+      },
+      {
+        "id": "n11",
+        "label": "advanced-event-handler-refs.md",
+        "kind": "file",
+        "description": "rules/advanced-event-handler-refs.md · 55 lines",
+        "source": {
+          "file": "rules/advanced-event-handler-refs.md",
+          "start": 1,
+          "end": 55
+        },
+        "parent": "n7"
+      },
+      {
+        "id": "n12",
+        "label": "advanced-init-once.md",
+        "kind": "file",
+        "description": "rules/advanced-init-once.md · 42 lines",
+        "source": {
+          "file": "rules/advanced-init-once.md",
+          "start": 1,
+          "end": 42
+        },
+        "parent": "n7"
+      },
+      {
+        "id": "n13",
+        "label": "advanced-use-latest.md",
+        "kind": "file",
+        "description": "rules/advanced-use-latest.md · 39 lines",
+        "source": {
+          "file": "rules/advanced-use-latest.md",
+          "start": 1,
+          "end": 39
+        },
+        "parent": "n7"
+      },
+      {
+        "id": "n14",
+        "label": "Files 7–12",
+        "kind": "group",
+        "description": "rules/async-api-routes.md … rules/async-suspense-boundaries.md",
+        "source": {
+          "file": "rules/async-api-routes.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n15",
+        "label": "async-api-routes.md",
+        "kind": "file",
+        "description": "rules/async-api-routes.md · 38 lines",
+        "source": {
+          "file": "rules/async-api-routes.md",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n14"
+      },
+      {
+        "id": "n16",
+        "label": "async-cheap-condition-before-await.md",
+        "kind": "file",
+        "description": "rules/async-cheap-condition-before-await.md · 37 lines",
+        "source": {
+          "file": "rules/async-cheap-condition-before-await.md",
+          "start": 1,
+          "end": 37
+        },
+        "parent": "n14"
+      },
+      {
+        "id": "n17",
+        "label": "async-defer-await.md",
+        "kind": "file",
+        "description": "rules/async-defer-await.md · 82 lines",
+        "source": {
+          "file": "rules/async-defer-await.md",
+          "start": 1,
+          "end": 82
+        },
+        "parent": "n14"
+      },
+      {
+        "id": "n18",
+        "label": "async-dependencies.md",
+        "kind": "file",
+        "description": "rules/async-dependencies.md · 51 lines",
+        "source": {
+          "file": "rules/async-dependencies.md",
+          "start": 1,
+          "end": 51
+        },
+        "parent": "n14"
+      },
+      {
+        "id": "n19",
+        "label": "async-parallel.md",
+        "kind": "file",
+        "description": "rules/async-parallel.md · 28 lines",
+        "source": {
+          "file": "rules/async-parallel.md",
+          "start": 1,
+          "end": 28
+        },
+        "parent": "n14"
+      },
+      {
+        "id": "n20",
+        "label": "async-suspense-boundaries.md",
+        "kind": "file",
+        "description": "rules/async-suspense-boundaries.md · 99 lines",
+        "source": {
+          "file": "rules/async-suspense-boundaries.md",
+          "start": 1,
+          "end": 99
+        },
+        "parent": "n14"
+      },
+      {
+        "id": "n21",
+        "label": "Files 13–18",
+        "kind": "group",
+        "description": "rules/bundle-analyzable-paths.md … rules/bundle-preload.md",
+        "source": {
+          "file": "rules/bundle-analyzable-paths.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n22",
+        "label": "bundle-analyzable-paths.md",
+        "kind": "file",
+        "description": "rules/bundle-analyzable-paths.md · 63 lines",
+        "source": {
+          "file": "rules/bundle-analyzable-paths.md",
+          "start": 1,
+          "end": 63
+        },
+        "parent": "n21"
+      },
+      {
+        "id": "n23",
+        "label": "bundle-barrel-imports.md",
+        "kind": "file",
+        "description": "rules/bundle-barrel-imports.md · 60 lines",
+        "source": {
+          "file": "rules/bundle-barrel-imports.md",
+          "start": 1,
+          "end": 60
+        },
+        "parent": "n21"
+      },
+      {
+        "id": "n24",
+        "label": "bundle-conditional.md",
+        "kind": "file",
+        "description": "rules/bundle-conditional.md · 31 lines",
+        "source": {
+          "file": "rules/bundle-conditional.md",
+          "start": 1,
+          "end": 31
+        },
+        "parent": "n21"
+      },
+      {
+        "id": "n25",
+        "label": "bundle-defer-third-party.md",
+        "kind": "file",
+        "description": "rules/bundle-defer-third-party.md · 49 lines",
+        "source": {
+          "file": "rules/bundle-defer-third-party.md",
+          "start": 1,
+          "end": 49
+        },
+        "parent": "n21"
+      },
+      {
+        "id": "n26",
+        "label": "bundle-dynamic-imports.md",
+        "kind": "file",
+        "description": "rules/bundle-dynamic-imports.md · 35 lines",
+        "source": {
+          "file": "rules/bundle-dynamic-imports.md",
+          "start": 1,
+          "end": 35
+        },
+        "parent": "n21"
+      },
+      {
+        "id": "n27",
+        "label": "bundle-preload.md",
+        "kind": "file",
+        "description": "rules/bundle-preload.md · 50 lines",
+        "source": {
+          "file": "rules/bundle-preload.md",
+          "start": 1,
+          "end": 50
+        },
+        "parent": "n21"
+      },
+      {
+        "id": "n28",
+        "label": "Files 19–24",
+        "kind": "group",
+        "description": "rules/client-event-listeners.md … rules/js-cache-function-results.md",
+        "source": {
+          "file": "rules/client-event-listeners.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n29",
+        "label": "client-event-listeners.md",
+        "kind": "file",
+        "description": "rules/client-event-listeners.md · 74 lines",
+        "source": {
+          "file": "rules/client-event-listeners.md",
+          "start": 1,
+          "end": 74
+        },
+        "parent": "n28"
+      },
+      {
+        "id": "n30",
+        "label": "client-localstorage-schema.md",
+        "kind": "file",
+        "description": "rules/client-localstorage-schema.md · 71 lines",
+        "source": {
+          "file": "rules/client-localstorage-schema.md",
+          "start": 1,
+          "end": 71
+        },
+        "parent": "n28"
+      },
+      {
+        "id": "n31",
+        "label": "client-passive-event-listeners.md",
+        "kind": "file",
+        "description": "rules/client-passive-event-listeners.md · 48 lines",
+        "source": {
+          "file": "rules/client-passive-event-listeners.md",
+          "start": 1,
+          "end": 48
+        },
+        "parent": "n28"
+      },
+      {
+        "id": "n32",
+        "label": "client-swr-dedup.md",
+        "kind": "file",
+        "description": "rules/client-swr-dedup.md · 56 lines",
+        "source": {
+          "file": "rules/client-swr-dedup.md",
+          "start": 1,
+          "end": 56
+        },
+        "parent": "n28"
+      },
+      {
+        "id": "n33",
+        "label": "js-batch-dom-css.md",
+        "kind": "file",
+        "description": "rules/js-batch-dom-css.md · 107 lines",
+        "source": {
+          "file": "rules/js-batch-dom-css.md",
+          "start": 1,
+          "end": 107
+        },
+        "parent": "n28"
+      },
+      {
+        "id": "n34",
+        "label": "js-cache-function-results.md",
+        "kind": "file",
+        "description": "rules/js-cache-function-results.md · 80 lines",
+        "source": {
+          "file": "rules/js-cache-function-results.md",
+          "start": 1,
+          "end": 80
+        },
+        "parent": "n28"
+      },
+      {
+        "id": "n35",
+        "label": "Files 25–30",
+        "kind": "group",
+        "description": "rules/js-cache-property-access.md … rules/js-hoist-regexp.md",
+        "source": {
+          "file": "rules/js-cache-property-access.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n36",
+        "label": "js-cache-property-access.md",
+        "kind": "file",
+        "description": "rules/js-cache-property-access.md · 28 lines",
+        "source": {
+          "file": "rules/js-cache-property-access.md",
+          "start": 1,
+          "end": 28
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n37",
+        "label": "js-cache-storage.md",
+        "kind": "file",
+        "description": "rules/js-cache-storage.md · 70 lines",
+        "source": {
+          "file": "rules/js-cache-storage.md",
+          "start": 1,
+          "end": 70
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n38",
+        "label": "js-combine-iterations.md",
+        "kind": "file",
+        "description": "rules/js-combine-iterations.md · 32 lines",
+        "source": {
+          "file": "rules/js-combine-iterations.md",
+          "start": 1,
+          "end": 32
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n39",
+        "label": "js-early-exit.md",
+        "kind": "file",
+        "description": "rules/js-early-exit.md · 50 lines",
+        "source": {
+          "file": "rules/js-early-exit.md",
+          "start": 1,
+          "end": 50
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n40",
+        "label": "js-flatmap-filter.md",
+        "kind": "file",
+        "description": "rules/js-flatmap-filter.md · 60 lines",
+        "source": {
+          "file": "rules/js-flatmap-filter.md",
+          "start": 1,
+          "end": 60
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n41",
+        "label": "js-hoist-regexp.md",
+        "kind": "file",
+        "description": "rules/js-hoist-regexp.md · 45 lines",
+        "source": {
+          "file": "rules/js-hoist-regexp.md",
+          "start": 1,
+          "end": 45
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n42",
+        "label": "Files 31–36",
+        "kind": "group",
+        "description": "rules/js-index-maps.md … rules/js-tosorted-immutable.md",
+        "source": {
+          "file": "rules/js-index-maps.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n43",
+        "label": "js-index-maps.md",
+        "kind": "file",
+        "description": "rules/js-index-maps.md · 37 lines",
+        "source": {
+          "file": "rules/js-index-maps.md",
+          "start": 1,
+          "end": 37
+        },
+        "parent": "n42"
+      },
+      {
+        "id": "n44",
+        "label": "js-length-check-first.md",
+        "kind": "file",
+        "description": "rules/js-length-check-first.md · 49 lines",
+        "source": {
+          "file": "rules/js-length-check-first.md",
+          "start": 1,
+          "end": 49
+        },
+        "parent": "n42"
+      },
+      {
+        "id": "n45",
+        "label": "js-min-max-loop.md",
+        "kind": "file",
+        "description": "rules/js-min-max-loop.md · 82 lines",
+        "source": {
+          "file": "rules/js-min-max-loop.md",
+          "start": 1,
+          "end": 82
+        },
+        "parent": "n42"
+      },
+      {
+        "id": "n46",
+        "label": "js-request-idle-callback.md",
+        "kind": "file",
+        "description": "rules/js-request-idle-callback.md · 105 lines",
+        "source": {
+          "file": "rules/js-request-idle-callback.md",
+          "start": 1,
+          "end": 105
+        },
+        "parent": "n42"
+      },
+      {
+        "id": "n47",
+        "label": "js-set-map-lookups.md",
+        "kind": "file",
+        "description": "rules/js-set-map-lookups.md · 24 lines",
+        "source": {
+          "file": "rules/js-set-map-lookups.md",
+          "start": 1,
+          "end": 24
+        },
+        "parent": "n42"
+      },
+      {
+        "id": "n48",
+        "label": "js-tosorted-immutable.md",
+        "kind": "file",
+        "description": "rules/js-tosorted-immutable.md · 57 lines",
+        "source": {
+          "file": "rules/js-tosorted-immutable.md",
+          "start": 1,
+          "end": 57
+        },
+        "parent": "n42"
+      },
+      {
+        "id": "n49",
+        "label": "Files 37–42",
+        "kind": "group",
+        "description": "rules/rendering-activity.md … rules/rendering-hydration-no-flicker.md",
+        "source": {
+          "file": "rules/rendering-activity.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n50",
+        "label": "rendering-activity.md",
+        "kind": "file",
+        "description": "rules/rendering-activity.md · 26 lines",
+        "source": {
+          "file": "rules/rendering-activity.md",
+          "start": 1,
+          "end": 26
+        },
+        "parent": "n49"
+      },
+      {
+        "id": "n51",
+        "label": "rendering-animate-svg-wrapper.md",
+        "kind": "file",
+        "description": "rules/rendering-animate-svg-wrapper.md · 47 lines",
+        "source": {
+          "file": "rules/rendering-animate-svg-wrapper.md",
+          "start": 1,
+          "end": 47
+        },
+        "parent": "n49"
+      },
+      {
+        "id": "n52",
+        "label": "rendering-conditional-render.md",
+        "kind": "file",
+        "description": "rules/rendering-conditional-render.md · 40 lines",
+        "source": {
+          "file": "rules/rendering-conditional-render.md",
+          "start": 1,
+          "end": 40
+        },
+        "parent": "n49"
+      },
+      {
+        "id": "n53",
+        "label": "rendering-content-visibility.md",
+        "kind": "file",
+        "description": "rules/rendering-content-visibility.md · 38 lines",
+        "source": {
+          "file": "rules/rendering-content-visibility.md",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n49"
+      },
+      {
+        "id": "n54",
+        "label": "rendering-hoist-jsx.md",
+        "kind": "file",
+        "description": "rules/rendering-hoist-jsx.md · 46 lines",
+        "source": {
+          "file": "rules/rendering-hoist-jsx.md",
+          "start": 1,
+          "end": 46
+        },
+        "parent": "n49"
+      },
+      {
+        "id": "n55",
+        "label": "rendering-hydration-no-flicker.md",
+        "kind": "file",
+        "description": "rules/rendering-hydration-no-flicker.md · 82 lines",
+        "source": {
+          "file": "rules/rendering-hydration-no-flicker.md",
+          "start": 1,
+          "end": 82
+        },
+        "parent": "n49"
+      },
+      {
+        "id": "n56",
+        "label": "Files 43–48",
+        "kind": "group",
+        "description": "rules/rendering-hydration-suppress-warning.md … rules/rerender-defer-reads.md",
+        "source": {
+          "file": "rules/rendering-hydration-suppress-warning.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n57",
+        "label": "rendering-hydration-suppress-warning.md",
+        "kind": "file",
+        "description": "rules/rendering-hydration-suppress-warning.md · 30 lines",
+        "source": {
+          "file": "rules/rendering-hydration-suppress-warning.md",
+          "start": 1,
+          "end": 30
+        },
+        "parent": "n56"
+      },
+      {
+        "id": "n58",
+        "label": "rendering-resource-hints.md",
+        "kind": "file",
+        "description": "rules/rendering-resource-hints.md · 85 lines",
+        "source": {
+          "file": "rules/rendering-resource-hints.md",
+          "start": 1,
+          "end": 85
+        },
+        "parent": "n56"
+      },
+      {
+        "id": "n59",
+        "label": "rendering-script-defer-async.md",
+        "kind": "file",
+        "description": "rules/rendering-script-defer-async.md · 68 lines",
+        "source": {
+          "file": "rules/rendering-script-defer-async.md",
+          "start": 1,
+          "end": 68
+        },
+        "parent": "n56"
+      },
+      {
+        "id": "n60",
+        "label": "rendering-svg-precision.md",
+        "kind": "file",
+        "description": "rules/rendering-svg-precision.md · 28 lines",
+        "source": {
+          "file": "rules/rendering-svg-precision.md",
+          "start": 1,
+          "end": 28
+        },
+        "parent": "n56"
+      },
+      {
+        "id": "n61",
+        "label": "rendering-usetransition-loading.md",
+        "kind": "file",
+        "description": "rules/rendering-usetransition-loading.md · 75 lines",
+        "source": {
+          "file": "rules/rendering-usetransition-loading.md",
+          "start": 1,
+          "end": 75
+        },
+        "parent": "n56"
+      },
+      {
+        "id": "n62",
+        "label": "rerender-defer-reads.md",
+        "kind": "file",
+        "description": "rules/rerender-defer-reads.md · 39 lines",
+        "source": {
+          "file": "rules/rerender-defer-reads.md",
+          "start": 1,
+          "end": 39
+        },
+        "parent": "n56"
+      },
+      {
+        "id": "n63",
+        "label": "Files 49–54",
+        "kind": "group",
+        "description": "rules/rerender-dependencies.md … rules/rerender-memo-with-default-value.md",
+        "source": {
+          "file": "rules/rerender-dependencies.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n64",
+        "label": "rerender-dependencies.md",
+        "kind": "file",
+        "description": "rules/rerender-dependencies.md · 45 lines",
+        "source": {
+          "file": "rules/rerender-dependencies.md",
+          "start": 1,
+          "end": 45
+        },
+        "parent": "n63"
+      },
+      {
+        "id": "n65",
+        "label": "rerender-derived-state-no-effect.md",
+        "kind": "file",
+        "description": "rules/rerender-derived-state-no-effect.md · 40 lines",
+        "source": {
+          "file": "rules/rerender-derived-state-no-effect.md",
+          "start": 1,
+          "end": 40
+        },
+        "parent": "n63"
+      },
+      {
+        "id": "n66",
+        "label": "rerender-derived-state.md",
+        "kind": "file",
+        "description": "rules/rerender-derived-state.md · 29 lines",
+        "source": {
+          "file": "rules/rerender-derived-state.md",
+          "start": 1,
+          "end": 29
+        },
+        "parent": "n63"
+      },
+      {
+        "id": "n67",
+        "label": "rerender-functional-setstate.md",
+        "kind": "file",
+        "description": "rules/rerender-functional-setstate.md · 74 lines",
+        "source": {
+          "file": "rules/rerender-functional-setstate.md",
+          "start": 1,
+          "end": 74
+        },
+        "parent": "n63"
+      },
+      {
+        "id": "n68",
+        "label": "rerender-lazy-state-init.md",
+        "kind": "file",
+        "description": "rules/rerender-lazy-state-init.md · 58 lines",
+        "source": {
+          "file": "rules/rerender-lazy-state-init.md",
+          "start": 1,
+          "end": 58
+        },
+        "parent": "n63"
+      },
+      {
+        "id": "n69",
+        "label": "rerender-memo-with-default-value.md",
+        "kind": "file",
+        "description": "rules/rerender-memo-with-default-value.md · 38 lines",
+        "source": {
+          "file": "rules/rerender-memo-with-default-value.md",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n63"
+      },
+      {
+        "id": "n70",
+        "label": "Files 55–60",
+        "kind": "group",
+        "description": "rules/rerender-memo.md … rules/rerender-transitions.md",
+        "source": {
+          "file": "rules/rerender-memo.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n71",
+        "label": "rerender-memo.md",
+        "kind": "file",
+        "description": "rules/rerender-memo.md · 44 lines",
+        "source": {
+          "file": "rules/rerender-memo.md",
+          "start": 1,
+          "end": 44
+        },
+        "parent": "n70"
+      },
+      {
+        "id": "n72",
+        "label": "rerender-move-effect-to-event.md",
+        "kind": "file",
+        "description": "rules/rerender-move-effect-to-event.md · 45 lines",
+        "source": {
+          "file": "rules/rerender-move-effect-to-event.md",
+          "start": 1,
+          "end": 45
+        },
+        "parent": "n70"
+      },
+      {
+        "id": "n73",
+        "label": "rerender-no-inline-components.md",
+        "kind": "file",
+        "description": "rules/rerender-no-inline-components.md · 82 lines",
+        "source": {
+          "file": "rules/rerender-no-inline-components.md",
+          "start": 1,
+          "end": 82
+        },
+        "parent": "n70"
+      },
+      {
+        "id": "n74",
+        "label": "rerender-simple-expression-in-memo.md",
+        "kind": "file",
+        "description": "rules/rerender-simple-expression-in-memo.md · 35 lines",
+        "source": {
+          "file": "rules/rerender-simple-expression-in-memo.md",
+          "start": 1,
+          "end": 35
+        },
+        "parent": "n70"
+      },
+      {
+        "id": "n75",
+        "label": "rerender-split-combined-hooks.md",
+        "kind": "file",
+        "description": "rules/rerender-split-combined-hooks.md · 64 lines",
+        "source": {
+          "file": "rules/rerender-split-combined-hooks.md",
+          "start": 1,
+          "end": 64
+        },
+        "parent": "n70"
+      },
+      {
+        "id": "n76",
+        "label": "rerender-transitions.md",
+        "kind": "file",
+        "description": "rules/rerender-transitions.md · 40 lines",
+        "source": {
+          "file": "rules/rerender-transitions.md",
+          "start": 1,
+          "end": 40
+        },
+        "parent": "n70"
+      },
+      {
+        "id": "n77",
+        "label": "Files 61–66",
+        "kind": "group",
+        "description": "rules/rerender-use-deferred-value.md … rules/server-dedup-props.md",
+        "source": {
+          "file": "rules/rerender-use-deferred-value.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n78",
+        "label": "rerender-use-deferred-value.md",
+        "kind": "file",
+        "description": "rules/rerender-use-deferred-value.md · 59 lines",
+        "source": {
+          "file": "rules/rerender-use-deferred-value.md",
+          "start": 1,
+          "end": 59
+        },
+        "parent": "n77"
+      },
+      {
+        "id": "n79",
+        "label": "rerender-use-ref-transient-values.md",
+        "kind": "file",
+        "description": "rules/rerender-use-ref-transient-values.md · 73 lines",
+        "source": {
+          "file": "rules/rerender-use-ref-transient-values.md",
+          "start": 1,
+          "end": 73
+        },
+        "parent": "n77"
+      },
+      {
+        "id": "n80",
+        "label": "server-after-nonblocking.md",
+        "kind": "file",
+        "description": "rules/server-after-nonblocking.md · 73 lines",
+        "source": {
+          "file": "rules/server-after-nonblocking.md",
+          "start": 1,
+          "end": 73
+        },
+        "parent": "n77"
+      },
+      {
+        "id": "n81",
+        "label": "server-cache-lru.md",
+        "kind": "file",
+        "description": "rules/server-cache-lru.md · 41 lines",
+        "source": {
+          "file": "rules/server-cache-lru.md",
+          "start": 1,
+          "end": 41
+        },
+        "parent": "n77"
+      },
+      {
+        "id": "n82",
+        "label": "server-cache-react.md",
+        "kind": "file",
+        "description": "rules/server-cache-react.md · 76 lines",
+        "source": {
+          "file": "rules/server-cache-react.md",
+          "start": 1,
+          "end": 76
+        },
+        "parent": "n77"
+      },
+      {
+        "id": "n83",
+        "label": "server-dedup-props.md",
+        "kind": "file",
+        "description": "rules/server-dedup-props.md · 65 lines",
+        "source": {
+          "file": "rules/server-dedup-props.md",
+          "start": 1,
+          "end": 65
+        },
+        "parent": "n77"
+      },
+      {
+        "id": "n84",
+        "label": "Files 67–71",
+        "kind": "group",
+        "description": "rules/server-hoist-static-io.md … rules/server-serialization.md",
+        "source": {
+          "file": "rules/server-hoist-static-io.md",
+          "start": 1,
+          "end": 1
+        },
+        "parent": "n6"
+      },
+      {
+        "id": "n85",
+        "label": "server-hoist-static-io.md",
+        "kind": "file",
+        "description": "rules/server-hoist-static-io.md · 149 lines",
+        "source": {
+          "file": "rules/server-hoist-static-io.md",
+          "start": 1,
+          "end": 149
+        },
+        "parent": "n84"
+      },
+      {
+        "id": "n86",
+        "label": "server-no-shared-module-state.md",
+        "kind": "file",
+        "description": "rules/server-no-shared-module-state.md · 50 lines",
+        "source": {
+          "file": "rules/server-no-shared-module-state.md",
+          "start": 1,
+          "end": 50
+        },
+        "parent": "n84"
+      },
+      {
+        "id": "n87",
+        "label": "server-parallel-fetching.md",
+        "kind": "file",
+        "description": "rules/server-parallel-fetching.md · 83 lines",
+        "source": {
+          "file": "rules/server-parallel-fetching.md",
+          "start": 1,
+          "end": 83
+        },
+        "parent": "n84"
+      },
+      {
+        "id": "n88",
+        "label": "server-parallel-nested-fetching.md",
+        "kind": "file",
+        "description": "rules/server-parallel-nested-fetching.md · 34 lines",
+        "source": {
+          "file": "rules/server-parallel-nested-fetching.md",
+          "start": 1,
+          "end": 34
+        },
+        "parent": "n84"
+      },
+      {
+        "id": "n89",
+        "label": "server-serialization.md",
+        "kind": "file",
+        "description": "rules/server-serialization.md · 38 lines",
+        "source": {
+          "file": "rules/server-serialization.md",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n84"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n19",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n23",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n8",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n9",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n5",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n19",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n16",
+        "to": "n17",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n17",
+        "to": "n16",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n86",
+        "to": "n85",
+        "kind": "reference",
+        "label": ""
+      }
+    ],
+    "scenarios": []
+  },
+  "warnings": [
+    "Skipped 1 source file(s): sensitive filename."
+  ]
+}

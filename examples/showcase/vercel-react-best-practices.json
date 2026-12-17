@@ -1,0 +1,916 @@
+{
+  "slug": "vercel-react-best-practices",
+  "repo": "vercel-labs/agent-skills",
+  "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+  "path": "skills/react-best-practices",
+  "en": {
+    "title": "React Performance",
+    "description": "Trace two causes of a slow first load in React and Next.js, from queued requests to a code editor shipped before anyone opens it.",
+    "question": "Does a profile lookup have to wait for the site settings?",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "start",
+            "kind": "input",
+            "label": "Review a slow React page",
+            "description": "This example applies the guide to a page that feels slow on first visit. The overview covers all eight areas of the guide.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 14,
+              "end": 21
+            }
+          },
+          {
+            "id": "cause",
+            "kind": "decision",
+            "label": "Where does the wait begin?",
+            "description": "The guide gives its highest priority to two problems. Follow the symptoms toward a request queue or too much initial JavaScript. A page can have both.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 23,
+              "end": 28
+            }
+          },
+          {
+            "id": "dependency",
+            "kind": "decision",
+            "label": "Does one call need another?",
+            "description": "Look at what each operation needs to start. A profile lookup may need an account ID even though a settings request can run immediately.",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 10,
+              "end": 20
+            }
+          },
+          {
+            "id": "concurrent",
+            "kind": "rule",
+            "label": "Run independent calls together",
+            "description": "When none of the calls uses another result, initiate them together and collect the values with Promise.all. This removes the wait between unrelated operations.",
+            "source": {
+              "file": "rules/async-parallel.md",
+              "start": 8,
+              "end": 28
+            }
+          },
+          {
+            "id": "chain",
+            "kind": "group",
+            "label": "Wait only for the ID",
+            "description": "The profile lookup depends on the account. It can proceed while the site settings are still in flight. Expand to follow the promise chain.",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 36,
+              "end": 49
+            }
+          },
+          {
+            "id": "account",
+            "kind": "step",
+            "label": "Request the account",
+            "description": "Keep a promise for the account so the next lookup can subscribe to its result.",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 40,
+              "end": 42
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "settings",
+            "kind": "step",
+            "label": "Load settings separately",
+            "description": "Start the settings request independently. The profile query does not read the settings response.",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 44,
+              "end": 48
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "profile",
+            "kind": "step",
+            "label": "Fetch the profile",
+            "description": "Once the account resolves, pass its ID to the profile lookup. The settings request might still be running.",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 41,
+              "end": 42
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "join",
+            "kind": "output",
+            "label": "Collect the three results",
+            "description": "The caller can use all three values once the independent work and the dependent lookup have both completed.",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 44,
+              "end": 48
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "bundle",
+            "kind": "decision",
+            "label": "What loads too early?",
+            "description": "Look for an optional feature in the first download or a library entry point that pulls in many rarely used modules.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 54
+            }
+          },
+          {
+            "id": "editor",
+            "kind": "group",
+            "label": "Split out the editor",
+            "description": "If the initial screen has no editor, Next.js can keep its implementation out of the initial bundle. The guide also shows how to anticipate an imminent click.",
+            "source": {
+              "file": "rules/bundle-dynamic-imports.md",
+              "start": 8,
+              "end": 12
+            }
+          },
+          {
+            "id": "split",
+            "kind": "rule",
+            "label": "Load on demand",
+            "description": "Put the editor behind a dynamic import so the initial page can load without that component.",
+            "source": {
+              "file": "rules/bundle-dynamic-imports.md",
+              "start": 22,
+              "end": 35
+            },
+            "parent": "editor"
+          },
+          {
+            "id": "hint",
+            "kind": "rule",
+            "label": "Warm up on focus",
+            "description": "When a user moves the pointer over the editor button or reaches it with the keyboard, a preload can cut the delay after activation.",
+            "source": {
+              "file": "rules/bundle-preload.md",
+              "start": 12,
+              "end": 30
+            },
+            "parent": "editor"
+          },
+          {
+            "id": "imports",
+            "kind": "group",
+            "label": "Narrow library imports",
+            "description": "A package entry can expose far more modules than the page needs. Choose an import strategy that matches the build setup.",
+            "source": {
+              "file": "rules/bundle-barrel-imports.md",
+              "start": 8,
+              "end": 14
+            }
+          },
+          {
+            "id": "rewrite",
+            "kind": "rule",
+            "label": "Let Next.js rewrite imports",
+            "description": "For supported packages, the guide suggests enabling the Next.js import optimizer. Existing imports can stay readable in the source.",
+            "source": {
+              "file": "rules/bundle-barrel-imports.md",
+              "start": 27,
+              "end": 44
+            },
+            "parent": "imports"
+          },
+          {
+            "id": "subpaths",
+            "kind": "rule",
+            "label": "Check direct imports",
+            "description": "When importing components by their paths, verify that the package exposes the path and provides the declarations your TypeScript setup needs.",
+            "source": {
+              "file": "rules/bundle-barrel-imports.md",
+              "start": 46,
+              "end": 54
+            },
+            "parent": "imports"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "cause",
+            "kind": "inferred"
+          },
+          {
+            "from": "cause",
+            "to": "dependency",
+            "label": "Queued calls",
+            "kind": "inferred"
+          },
+          {
+            "from": "cause",
+            "to": "bundle",
+            "label": "Large download",
+            "kind": "inferred"
+          },
+          {
+            "from": "dependency",
+            "to": "concurrent",
+            "label": "Independent"
+          },
+          {
+            "from": "dependency",
+            "to": "chain",
+            "label": "Needs an ID"
+          },
+          {
+            "from": "account",
+            "to": "profile",
+            "label": "ID ready"
+          },
+          {
+            "from": "profile",
+            "to": "join"
+          },
+          {
+            "from": "settings",
+            "to": "join"
+          },
+          {
+            "from": "bundle",
+            "to": "editor",
+            "label": "Optional editor",
+            "kind": "inferred"
+          },
+          {
+            "from": "bundle",
+            "to": "imports",
+            "label": "Broad imports",
+            "kind": "inferred"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "Profile needs an ID",
+            "path": [
+              "start",
+              "cause",
+              "dependency",
+              "chain"
+            ]
+          },
+          {
+            "label": "Unrelated data requests",
+            "path": [
+              "start",
+              "cause",
+              "dependency",
+              "concurrent"
+            ]
+          },
+          {
+            "label": "An editor hidden at launch",
+            "path": [
+              "start",
+              "cause",
+              "bundle",
+              "editor"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "skill",
+            "kind": "skill",
+            "label": "React performance review",
+            "description": "The guide ranks eight areas by likely impact. These branches group them in pairs so you can go straight to the part of the application under review.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 23,
+              "end": 34
+            }
+          },
+          {
+            "id": "load",
+            "kind": "group",
+            "label": "First load",
+            "description": "Two high-priority checks cover the time spent waiting for data and the amount of code delivered up front.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 27,
+              "end": 28
+            }
+          },
+          {
+            "id": "queue",
+            "kind": "rule",
+            "label": "Remove avoidable waits",
+            "description": "Check which awaits can move into a branch, which requests can overlap and which parts of the page can stream as they become ready.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 38,
+              "end": 45
+            },
+            "parent": "load"
+          },
+          {
+            "id": "bytes",
+            "kind": "rule",
+            "label": "Reduce startup code",
+            "description": "Check library imports, optional components and external scripts for work that can happen after the initial view.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 54
+            },
+            "parent": "load"
+          },
+          {
+            "id": "data",
+            "kind": "group",
+            "label": "Server and browser data",
+            "description": "Review the work done for each server request and the data handling repeated across browser components.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 29,
+              "end": 30
+            }
+          },
+          {
+            "id": "server",
+            "kind": "rule",
+            "label": "Limit server work",
+            "description": "Inspect cache scope, the size of values passed into client components and how nested server components start their requests.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 59,
+              "end": 67
+            },
+            "parent": "data"
+          },
+          {
+            "id": "client",
+            "kind": "rule",
+            "label": "Share browser resources",
+            "description": "Look for components fetching the same value or registering duplicate listeners. Keep locally persisted records compact and versioned.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 69,
+              "end": 74
+            },
+            "parent": "data"
+          },
+          {
+            "id": "ui",
+            "kind": "group",
+            "label": "Component updates",
+            "description": "Separate changes that make React run a component again from the cost of drawing what it returns.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 31,
+              "end": 32
+            }
+          },
+          {
+            "id": "state",
+            "kind": "rule",
+            "label": "Reduce redundant renders",
+            "description": "Check subscriptions and effect dependencies. A component may only need to know whether a threshold was crossed.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 76,
+              "end": 85
+            },
+            "parent": "ui"
+          },
+          {
+            "id": "drawing",
+            "kind": "rule",
+            "label": "Keep rendering light",
+            "description": "Consider deferring offscreen list content, reusing fixed markup and preparing resources for the browser.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 94,
+              "end": 106
+            },
+            "parent": "ui"
+          },
+          {
+            "id": "runtime",
+            "kind": "group",
+            "label": "JavaScript and effects",
+            "description": "These more targeted checks cover repeated operations, event callbacks and one-time initialization.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 33,
+              "end": 34
+            }
+          },
+          {
+            "id": "loops",
+            "kind": "rule",
+            "label": "Find repeated operations",
+            "description": "Look for a repeated search that an index could replace, or loops that repeatedly read the same property.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 108,
+              "end": 116
+            },
+            "parent": "runtime"
+          },
+          {
+            "id": "effects",
+            "kind": "rule",
+            "label": "Check callback lifetimes",
+            "description": "Review how callbacks access fresh values, how effects depend on functions and when application setup runs.",
+            "source": {
+              "file": "SKILL.md",
+              "start": 125,
+              "end": 130
+            },
+            "parent": "runtime"
+          }
+        ],
+        "edges": [
+          {
+            "from": "skill",
+            "to": "load",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "data",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "ui",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "runtime",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  },
+  "zh": {
+    "title": "React 性能优化",
+    "description": "从请求排队到编辑器过早加载，沿着两条线索理解 React 和 Next.js 的首屏性能问题。",
+    "question": "获取用户资料，一定要等网站设置加载完吗？",
+    "views": {
+      "workflow": {
+        "nodes": [
+          {
+            "id": "start",
+            "kind": "input",
+            "label": "排查 React 页面加载慢",
+            "description": "以首次访问时加载偏慢的页面为例。这里选取两类问题展开，能力概览覆盖指南的全部八个方向。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 14,
+              "end": 21
+            }
+          },
+          {
+            "id": "cause",
+            "kind": "decision",
+            "label": "时间花在哪里？",
+            "description": "指南将两类问题列为最高优先级。根据症状，可以先查请求是否相互等待，也可以查首屏是否加载了过多脚本。两者可能同时存在。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 23,
+              "end": 28
+            }
+          },
+          {
+            "id": "dependency",
+            "kind": "decision",
+            "label": "请求之间有依赖吗？",
+            "description": "逐个检查请求的启动条件。获取详细资料可能要先拿到账号 ID，而读取站点设置可以立即开始。",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 10,
+              "end": 20
+            }
+          },
+          {
+            "id": "concurrent",
+            "kind": "rule",
+            "label": "并发发起独立请求",
+            "description": "当请求之间互不依赖时，一起发出请求，再用 Promise.all 收集结果，省去彼此之间的等待。",
+            "source": {
+              "file": "rules/async-parallel.md",
+              "start": 8,
+              "end": 28
+            }
+          },
+          {
+            "id": "chain",
+            "kind": "group",
+            "label": "只等真正需要的 ID",
+            "description": "用户资料只依赖账号信息。即使站点设置还没返回，拿到账号 ID 后就能查询资料。展开查看这条依赖链。",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 36,
+              "end": 49
+            }
+          },
+          {
+            "id": "account",
+            "kind": "step",
+            "label": "发起账号请求",
+            "description": "保存账号请求的 Promise，后续查询可以在它返回时直接取用结果。",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 40,
+              "end": 42
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "settings",
+            "kind": "step",
+            "label": "同时读取站点设置",
+            "description": "站点设置可以独立请求，后面的资料查询用不到设置结果。",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 44,
+              "end": 48
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "profile",
+            "kind": "step",
+            "label": "根据 ID 查询资料",
+            "description": "账号请求返回后，直接把 ID 交给资料查询。这时站点设置可能还在加载。",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 41,
+              "end": 42
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "join",
+            "kind": "output",
+            "label": "汇总三份结果",
+            "description": "单独的设置请求和依赖账号的资料查询都完成后，调用方就可以使用三份结果。",
+            "source": {
+              "file": "rules/async-dependencies.md",
+              "start": 44,
+              "end": 48
+            },
+            "parent": "chain"
+          },
+          {
+            "id": "bundle",
+            "kind": "decision",
+            "label": "哪些代码加载得太早？",
+            "description": "检查首次下载是否包含尚未打开的功能，或某个库的统一入口是否牵连了大量用不到的模块。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 54
+            }
+          },
+          {
+            "id": "editor",
+            "kind": "group",
+            "label": "单独加载编辑器",
+            "description": "首屏用不到编辑器时，可把它拆出初始包。指南还介绍了如何利用用户即将点击的信号，提前准备代码。",
+            "source": {
+              "file": "rules/bundle-dynamic-imports.md",
+              "start": 8,
+              "end": 12
+            }
+          },
+          {
+            "id": "split",
+            "kind": "rule",
+            "label": "需要时再下载",
+            "description": "通过动态导入隔离编辑器，首次加载页面时就可以跳过这个组件。",
+            "source": {
+              "file": "rules/bundle-dynamic-imports.md",
+              "start": 22,
+              "end": 35
+            },
+            "parent": "editor"
+          },
+          {
+            "id": "hint",
+            "kind": "rule",
+            "label": "聚焦时提前加载",
+            "description": "当用户把鼠标移到编辑按钮上，或用键盘把焦点移到按钮时，可以预加载模块，缩短打开编辑器时的等待。",
+            "source": {
+              "file": "rules/bundle-preload.md",
+              "start": 12,
+              "end": 30
+            },
+            "parent": "editor"
+          },
+          {
+            "id": "imports",
+            "kind": "group",
+            "label": "缩小库的导入范围",
+            "description": "库的统一入口可能导出远多于页面所需的模块。根据项目构建方式选择更精确的导入策略。",
+            "source": {
+              "file": "rules/bundle-barrel-imports.md",
+              "start": 8,
+              "end": 14
+            }
+          },
+          {
+            "id": "rewrite",
+            "kind": "rule",
+            "label": "让 Next.js 改写导入",
+            "description": "对于支持的依赖，指南建议启用 Next.js 的包导入优化，源码仍可保留简洁的导入写法。",
+            "source": {
+              "file": "rules/bundle-barrel-imports.md",
+              "start": 27,
+              "end": 44
+            },
+            "parent": "imports"
+          },
+          {
+            "id": "subpaths",
+            "kind": "rule",
+            "label": "检查直接导入路径",
+            "description": "按组件路径直接导入时，确认依赖确实公开了该路径，并能提供项目所需的 TypeScript 类型声明。",
+            "source": {
+              "file": "rules/bundle-barrel-imports.md",
+              "start": 46,
+              "end": 54
+            },
+            "parent": "imports"
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "cause",
+            "kind": "inferred"
+          },
+          {
+            "from": "cause",
+            "to": "dependency",
+            "label": "请求排队",
+            "kind": "inferred"
+          },
+          {
+            "from": "cause",
+            "to": "bundle",
+            "label": "下载量大",
+            "kind": "inferred"
+          },
+          {
+            "from": "dependency",
+            "to": "concurrent",
+            "label": "互不依赖"
+          },
+          {
+            "from": "dependency",
+            "to": "chain",
+            "label": "需要 ID"
+          },
+          {
+            "from": "account",
+            "to": "profile",
+            "label": "获得 ID"
+          },
+          {
+            "from": "profile",
+            "to": "join"
+          },
+          {
+            "from": "settings",
+            "to": "join"
+          },
+          {
+            "from": "bundle",
+            "to": "editor",
+            "label": "可选编辑器",
+            "kind": "inferred"
+          },
+          {
+            "from": "bundle",
+            "to": "imports",
+            "label": "导入过多",
+            "kind": "inferred"
+          }
+        ],
+        "scenarios": [
+          {
+            "label": "资料查询依赖账号 ID",
+            "path": [
+              "start",
+              "cause",
+              "dependency",
+              "chain"
+            ]
+          },
+          {
+            "label": "三次互不依赖的请求",
+            "path": [
+              "start",
+              "cause",
+              "dependency",
+              "concurrent"
+            ]
+          },
+          {
+            "label": "首屏用不到的编辑器",
+            "path": [
+              "start",
+              "cause",
+              "bundle",
+              "editor"
+            ]
+          }
+        ]
+      },
+      "overview": {
+        "nodes": [
+          {
+            "id": "skill",
+            "kind": "skill",
+            "label": "React 性能审查",
+            "description": "指南按影响程度排列八类问题。这里将相近的主题两两分组，便于直接查看正在审查的应用环节。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 23,
+              "end": 34
+            }
+          },
+          {
+            "id": "load",
+            "kind": "group",
+            "label": "首次加载",
+            "description": "两项优先级最高的检查分别关注数据等待时间和首屏下载的代码量。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 27,
+              "end": 28
+            }
+          },
+          {
+            "id": "queue",
+            "kind": "rule",
+            "label": "减少不必要的等待",
+            "description": "检查哪些等待可以移入条件分支、哪些请求能够重叠，以及哪些页面区域能在就绪后先行返回。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 38,
+              "end": 45
+            },
+            "parent": "load"
+          },
+          {
+            "id": "bytes",
+            "kind": "rule",
+            "label": "减少启动时的代码量",
+            "description": "检查库的导入、可选组件和外部脚本，找出可以推迟到首屏之后的工作。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 47,
+              "end": 54
+            },
+            "parent": "load"
+          },
+          {
+            "id": "data",
+            "kind": "group",
+            "label": "服务端与浏览器数据",
+            "description": "分别查看服务端为每次请求做了什么，以及浏览器中多个组件是否重复处理相同数据。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 29,
+              "end": 30
+            }
+          },
+          {
+            "id": "server",
+            "kind": "rule",
+            "label": "减少服务端重复工作",
+            "description": "检查缓存的有效范围、传递给客户端组件的数据量，以及嵌套服务端组件如何启动请求。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 59,
+              "end": 67
+            },
+            "parent": "data"
+          },
+          {
+            "id": "client",
+            "kind": "rule",
+            "label": "复用浏览器资源",
+            "description": "排查多个组件是否重复获取同一数据或注册相同监听器。本地保存的数据应精简，并标明格式版本。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 69,
+              "end": 74
+            },
+            "parent": "data"
+          },
+          {
+            "id": "ui",
+            "kind": "group",
+            "label": "组件更新与显示",
+            "description": "找出哪些变化让 React 重新执行组件，再区分显示组件内容本身的成本。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 31,
+              "end": 32
+            }
+          },
+          {
+            "id": "state",
+            "kind": "rule",
+            "label": "减少多余的重新渲染",
+            "description": "检查状态订阅和副作用依赖。组件有时只关心数值是否越过阈值。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 76,
+              "end": 85
+            },
+            "parent": "ui"
+          },
+          {
+            "id": "drawing",
+            "kind": "rule",
+            "label": "降低渲染开销",
+            "description": "考虑推迟绘制屏幕外的列表内容，复用不变的结构，并让浏览器提前准备资源。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 94,
+              "end": 106
+            },
+            "parent": "ui"
+          },
+          {
+            "id": "runtime",
+            "kind": "group",
+            "label": "JavaScript 与副作用",
+            "description": "这组更具体的检查涉及重复运算、事件回调和应用初始化。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 33,
+              "end": 34
+            }
+          },
+          {
+            "id": "loops",
+            "kind": "rule",
+            "label": "找出重复运算",
+            "description": "检查反复执行的查找能否改用索引，循环中是否多次读取了同一属性。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 108,
+              "end": 116
+            },
+            "parent": "runtime"
+          },
+          {
+            "id": "effects",
+            "kind": "rule",
+            "label": "检查回调的生命周期",
+            "description": "审查回调如何访问最新值、副作用如何依赖函数，以及应用初始化发生在什么时候。",
+            "source": {
+              "file": "SKILL.md",
+              "start": 125,
+              "end": 130
+            },
+            "parent": "runtime"
+          }
+        ],
+        "edges": [
+          {
+            "from": "skill",
+            "to": "load",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "data",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "ui",
+            "kind": "contains"
+          },
+          {
+            "from": "skill",
+            "to": "runtime",
+            "kind": "contains"
+          }
+        ]
+      }
+    }
+  }
+}

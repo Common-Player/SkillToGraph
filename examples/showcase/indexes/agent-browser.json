@@ -1,0 +1,403 @@
+{
+  "url": "https://github.com/vercel-labs/agent-browser/blob/879d395ebe80cb7f81d4725341d76e478bbc7844/skill-data/core/",
+  "fingerprint": "16a8f04d589c030499f2a32524e93cac958f20c114842c4d3434384487f7961c",
+  "lines": {
+    "SKILL.md": 275,
+    "references/authentication.md": 413,
+    "references/commands.md": 780,
+    "references/profiling.md": 120,
+    "references/proxy-support.md": 238,
+    "references/session-management.md": 237,
+    "references/snapshot-refs.md": 265,
+    "references/streaming.md": 107,
+    "references/trust-boundaries.md": 71,
+    "references/video-recording.md": 265,
+    "references/webgpu.md": 118,
+    "templates/authenticated-session.sh": 109,
+    "templates/capture-workflow.sh": 69,
+    "templates/form-automation.sh": 63
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SKILL.md",
+        "kind": "skill",
+        "description": "",
+        "source": {
+          "file": "SKILL.md",
+          "start": 1,
+          "end": 275
+        }
+      },
+      {
+        "id": "n2",
+        "label": "references/",
+        "kind": "group",
+        "description": "10 files",
+        "source": {
+          "file": "references/authentication.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n3",
+        "label": "authentication.md",
+        "kind": "file",
+        "description": "references/authentication.md · 413 lines",
+        "source": {
+          "file": "references/authentication.md",
+          "start": 1,
+          "end": 413
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n4",
+        "label": "commands.md",
+        "kind": "file",
+        "description": "references/commands.md · 780 lines",
+        "source": {
+          "file": "references/commands.md",
+          "start": 1,
+          "end": 780
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n5",
+        "label": "profiling.md",
+        "kind": "file",
+        "description": "references/profiling.md · 120 lines",
+        "source": {
+          "file": "references/profiling.md",
+          "start": 1,
+          "end": 120
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n6",
+        "label": "proxy-support.md",
+        "kind": "file",
+        "description": "references/proxy-support.md · 238 lines",
+        "source": {
+          "file": "references/proxy-support.md",
+          "start": 1,
+          "end": 238
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n7",
+        "label": "session-management.md",
+        "kind": "file",
+        "description": "references/session-management.md · 237 lines",
+        "source": {
+          "file": "references/session-management.md",
+          "start": 1,
+          "end": 237
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n8",
+        "label": "snapshot-refs.md",
+        "kind": "file",
+        "description": "references/snapshot-refs.md · 265 lines",
+        "source": {
+          "file": "references/snapshot-refs.md",
+          "start": 1,
+          "end": 265
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n9",
+        "label": "streaming.md",
+        "kind": "file",
+        "description": "references/streaming.md · 107 lines",
+        "source": {
+          "file": "references/streaming.md",
+          "start": 1,
+          "end": 107
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n10",
+        "label": "trust-boundaries.md",
+        "kind": "file",
+        "description": "references/trust-boundaries.md · 71 lines",
+        "source": {
+          "file": "references/trust-boundaries.md",
+          "start": 1,
+          "end": 71
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n11",
+        "label": "video-recording.md",
+        "kind": "file",
+        "description": "references/video-recording.md · 265 lines",
+        "source": {
+          "file": "references/video-recording.md",
+          "start": 1,
+          "end": 265
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n12",
+        "label": "webgpu.md",
+        "kind": "file",
+        "description": "references/webgpu.md · 118 lines",
+        "source": {
+          "file": "references/webgpu.md",
+          "start": 1,
+          "end": 118
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n13",
+        "label": "templates/",
+        "kind": "group",
+        "description": "3 files",
+        "source": {
+          "file": "templates/authenticated-session.sh",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n14",
+        "label": "authenticated-session.sh",
+        "kind": "script",
+        "description": "templates/authenticated-session.sh · 109 lines",
+        "source": {
+          "file": "templates/authenticated-session.sh",
+          "start": 1,
+          "end": 109
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n15",
+        "label": "capture-workflow.sh",
+        "kind": "script",
+        "description": "templates/capture-workflow.sh · 69 lines",
+        "source": {
+          "file": "templates/capture-workflow.sh",
+          "start": 1,
+          "end": 69
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n16",
+        "label": "form-automation.sh",
+        "kind": "script",
+        "description": "templates/form-automation.sh · 63 lines",
+        "source": {
+          "file": "templates/form-automation.sh",
+          "start": 1,
+          "end": 63
+        },
+        "parent": "n13"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n3",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n16",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n8",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n7",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n10",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n11",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n5",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n9",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n6",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n12",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n7",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n3",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n9",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n10",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n12",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n5",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n5",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n6",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n6",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n7",
+        "to": "n3",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n7",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n8",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n8",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n10",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n10",
+        "to": "n3",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n11",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n11",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      }
+    ],
+    "scenarios": []
+  },
+  "warnings": []
+}

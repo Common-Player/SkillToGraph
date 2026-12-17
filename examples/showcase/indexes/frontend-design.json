@@ -1,0 +1,44 @@
+{
+  "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/",
+  "fingerprint": "4b617655acc822cb388e9467b25a1133071dc21e9dbe7b72b26aeb9f504071bd",
+  "lines": {
+    "SKILL.md": 71,
+    "LICENSE.txt": 177
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SKILL.md",
+        "kind": "skill",
+        "description": "",
+        "source": {
+          "file": "SKILL.md",
+          "start": 1,
+          "end": 71
+        }
+      },
+      {
+        "id": "n2",
+        "label": "LICENSE.txt",
+        "kind": "file",
+        "description": "LICENSE.txt · 177 lines",
+        "source": {
+          "file": "LICENSE.txt",
+          "start": 1,
+          "end": 177
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2",
+        "kind": "reference",
+        "label": ""
+      }
+    ],
+    "scenarios": []
+  },
+  "warnings": []
+}

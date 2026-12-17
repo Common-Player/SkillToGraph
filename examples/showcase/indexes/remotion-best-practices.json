@@ -1,0 +1,2681 @@
+{
+  "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/",
+  "fingerprint": "91d29edf1dac42b891862c212e88c44ef9f89424556c4b425b188f81e79d9f38",
+  "lines": {
+    "SKILL.md": 125,
+    "agents/openai.yaml": 7,
+    "remotion-captions/REFERENCE.md": 42,
+    "remotion-captions/display-captions.md": 148,
+    "remotion-captions/import-srt-captions.md": 73,
+    "remotion-captions/transcribe-captions.md": 196,
+    "remotion-create/REFERENCE.md": 74,
+    "remotion-create/tailwind.md": 11,
+    "remotion-create/video-layout.md": 9,
+    "remotion-docs/REFERENCE.md": 46,
+    "remotion-elements/REFERENCE.md": 99,
+    "remotion-interactivity/REFERENCE.md": 341,
+    "remotion-interactivity/inline-effects.md": 42,
+    "remotion-interactivity/timeline-structure.md": 215,
+    "remotion-license/REFERENCE.md": 75,
+    "remotion-maps/REFERENCE.md": 36,
+    "remotion-markup/3d.md": 86,
+    "remotion-markup/REFERENCE.md": 330,
+    "remotion-markup/arabic-text.md": 88,
+    "remotion-markup/audio-visualization.md": 198,
+    "remotion-markup/audio.md": 196,
+    "remotion-markup/calculate-metadata.md": 136,
+    "remotion-markup/color-correction.md": 191,
+    "remotion-markup/compositions.md": 178,
+    "remotion-markup/connected-compositions.md": 65,
+    "remotion-markup/cropping.md": 36,
+    "remotion-markup/effects.md": 286,
+    "remotion-markup/embedding-videos.md": 178,
+    "remotion-markup/ffmpeg.md": 38,
+    "remotion-markup/gifs.md": 187,
+    "remotion-markup/google-fonts.md": 76,
+    "remotion-markup/html-in-canvas.md": 99,
+    "remotion-markup/images.md": 71,
+    "remotion-markup/light-leaks.md": 104,
+    "remotion-markup/local-fonts.md": 95,
+    "remotion-markup/lottie.md": 73,
+    "remotion-markup/measuring-dom-nodes.md": 38,
+    "remotion-markup/measuring-text.md": 146,
+    "remotion-markup/motion-blur.md": 106,
+    "remotion-markup/multi-scene-video.md": 21,
+    "remotion-markup/parameters.md": 96,
+    "remotion-markup/sequencing.md": 28,
+    "remotion-markup/sfx.md": 51,
+    "remotion-markup/silence-detection.md": 71,
+    "remotion-markup/text-highlights.md": 56,
+    "remotion-markup/timing-props.md": 90,
+    "remotion-markup/timing.md": 111,
+    "remotion-markup/transitions.md": 291,
+    "remotion-markup/video-editing.md": 148,
+    "remotion-markup/video-matting.md": 65,
+    "remotion-multimedia/REFERENCE.md": 20,
+    "remotion-multimedia/get-audio-duration.md": 61,
+    "remotion-multimedia/get-video-dimensions.md": 72,
+    "remotion-multimedia/get-video-duration.md": 61,
+    "remotion-render/REFERENCE.md": 84,
+    "remotion-render/opentimeline.md": 325,
+    "remotion-render/transparent-videos.md": 106,
+    "remotion-saas/REFERENCE.md": 33,
+    "remotion-saas/framework.md": 19,
+    "remotion-saas/player.md": 33,
+    "remotion-saas/rendering.md": 95,
+    "remotion-studio/REFERENCE.md": 32,
+    "remotion-upgrade/REFERENCE.md": 31,
+    "remotion-captions/agents/openai.yaml": 7,
+    "remotion-create/agents/openai.yaml": 7,
+    "remotion-docs/agents/openai.yaml": 7,
+    "remotion-elements/agents/openai.yaml": 7,
+    "remotion-interactivity/agents/openai.yaml": 7,
+    "remotion-license/agents/openai.yaml": 7,
+    "remotion-maps/agents/openai.yaml": 7,
+    "remotion-markup/agents/openai.yaml": 7,
+    "remotion-markup/remotion-maps/REFERENCE.md": 36,
+    "remotion-multimedia/agents/openai.yaml": 7,
+    "remotion-render/agents/openai.yaml": 7,
+    "remotion-saas/agents/openai.yaml": 7,
+    "remotion-studio/agents/openai.yaml": 7,
+    "remotion-upgrade/agents/openai.yaml": 7,
+    "remotion-maps/techniques/cesium/TECHNIQUE.md": 82,
+    "remotion-maps/techniques/mapbox/TECHNIQUE.md": 440,
+    "remotion-maps/techniques/maplibre/TECHNIQUE.md": 484,
+    "remotion-maps/techniques/maptiler/TECHNIQUE.md": 65,
+    "remotion-maps/techniques/static-map/TECHNIQUE.md": 37,
+    "remotion-markup/remotion-maps/agents/openai.yaml": 7,
+    "remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx": 272,
+    "remotion-maps/techniques/cesium/assets/cesium-path.json": 299,
+    "remotion-maps/techniques/cesium/assets/city-path.json": 12,
+    "remotion-maps/techniques/cesium/assets/example-Root.tsx": 39,
+    "remotion-maps/techniques/cesium/assets/flight-path.ts": 38,
+    "remotion-maps/techniques/cesium/references/3d-data-sources.md": 45,
+    "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": 129,
+    "remotion-maps/techniques/cesium/references/3d-troubleshooting.md": 57,
+    "remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs": 161,
+    "remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts": 58,
+    "remotion-maps/techniques/maptiler/references/map-data-sources.md": 88,
+    "remotion-maps/techniques/maptiler/references/render-stability.md": 64,
+    "remotion-markup/remotion-maps/techniques/cesium/TECHNIQUE.md": 82,
+    "remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md": 440,
+    "remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md": 484,
+    "remotion-markup/remotion-maps/techniques/maptiler/TECHNIQUE.md": 65,
+    "remotion-markup/remotion-maps/techniques/static-map/TECHNIQUE.md": 37,
+    "remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx": 272,
+    "remotion-markup/remotion-maps/techniques/cesium/assets/cesium-path.json": 299,
+    "remotion-markup/remotion-maps/techniques/cesium/assets/city-path.json": 12,
+    "remotion-markup/remotion-maps/techniques/cesium/assets/example-Root.tsx": 39,
+    "remotion-markup/remotion-maps/techniques/cesium/assets/flight-path.ts": 38,
+    "remotion-markup/remotion-maps/techniques/cesium/references/3d-data-sources.md": 45,
+    "remotion-markup/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": 129,
+    "remotion-markup/remotion-maps/techniques/cesium/references/3d-troubleshooting.md": 57,
+    "remotion-markup/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs": 161,
+    "remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts": 58,
+    "remotion-markup/remotion-maps/techniques/maptiler/references/map-data-sources.md": 88,
+    "remotion-markup/remotion-maps/techniques/maptiler/references/render-stability.md": 64
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SKILL.md",
+        "kind": "skill",
+        "description": "",
+        "source": {
+          "file": "SKILL.md",
+          "start": 1,
+          "end": 125
+        }
+      },
+      {
+        "id": "n2",
+        "label": "Files 1–10",
+        "kind": "group",
+        "description": "agents/openai.yaml … remotion-create/video-layout.md",
+        "source": {
+          "file": "agents/openai.yaml",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n3",
+        "label": "agents/openai.yaml",
+        "kind": "resource",
+        "description": "agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n4",
+        "label": "remotion-captions/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-captions/REFERENCE.md · 42 lines",
+        "source": {
+          "file": "remotion-captions/REFERENCE.md",
+          "start": 1,
+          "end": 42
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n5",
+        "label": "remotion-captions/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-captions/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-captions/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n6",
+        "label": "display-captions.md",
+        "kind": "file",
+        "description": "remotion-captions/display-captions.md · 148 lines",
+        "source": {
+          "file": "remotion-captions/display-captions.md",
+          "start": 1,
+          "end": 148
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n7",
+        "label": "import-srt-captions.md",
+        "kind": "file",
+        "description": "remotion-captions/import-srt-captions.md · 73 lines",
+        "source": {
+          "file": "remotion-captions/import-srt-captions.md",
+          "start": 1,
+          "end": 73
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n8",
+        "label": "transcribe-captions.md",
+        "kind": "file",
+        "description": "remotion-captions/transcribe-captions.md · 196 lines",
+        "source": {
+          "file": "remotion-captions/transcribe-captions.md",
+          "start": 1,
+          "end": 196
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n9",
+        "label": "remotion-create/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-create/REFERENCE.md · 74 lines",
+        "source": {
+          "file": "remotion-create/REFERENCE.md",
+          "start": 1,
+          "end": 74
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n10",
+        "label": "remotion-create/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-create/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-create/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n11",
+        "label": "tailwind.md",
+        "kind": "file",
+        "description": "remotion-create/tailwind.md · 11 lines",
+        "source": {
+          "file": "remotion-create/tailwind.md",
+          "start": 1,
+          "end": 11
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n12",
+        "label": "video-layout.md",
+        "kind": "file",
+        "description": "remotion-create/video-layout.md · 9 lines",
+        "source": {
+          "file": "remotion-create/video-layout.md",
+          "start": 1,
+          "end": 9
+        },
+        "parent": "n2"
+      },
+      {
+        "id": "n13",
+        "label": "Files 11–20",
+        "kind": "group",
+        "description": "remotion-docs/REFERENCE.md … remotion-license/agents/openai.yaml",
+        "source": {
+          "file": "remotion-docs/REFERENCE.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n14",
+        "label": "remotion-docs/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-docs/REFERENCE.md · 46 lines",
+        "source": {
+          "file": "remotion-docs/REFERENCE.md",
+          "start": 1,
+          "end": 46
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n15",
+        "label": "remotion-docs/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-docs/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-docs/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n16",
+        "label": "remotion-elements/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-elements/REFERENCE.md · 99 lines",
+        "source": {
+          "file": "remotion-elements/REFERENCE.md",
+          "start": 1,
+          "end": 99
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n17",
+        "label": "remotion-elements/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-elements/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-elements/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n18",
+        "label": "remotion-interactivity/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-interactivity/REFERENCE.md · 341 lines",
+        "source": {
+          "file": "remotion-interactivity/REFERENCE.md",
+          "start": 1,
+          "end": 341
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n19",
+        "label": "remotion-interactivity/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-interactivity/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-interactivity/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n20",
+        "label": "inline-effects.md",
+        "kind": "file",
+        "description": "remotion-interactivity/inline-effects.md · 42 lines",
+        "source": {
+          "file": "remotion-interactivity/inline-effects.md",
+          "start": 1,
+          "end": 42
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n21",
+        "label": "timeline-structure.md",
+        "kind": "file",
+        "description": "remotion-interactivity/timeline-structure.md · 215 lines",
+        "source": {
+          "file": "remotion-interactivity/timeline-structure.md",
+          "start": 1,
+          "end": 215
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n22",
+        "label": "remotion-license/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-license/REFERENCE.md · 75 lines",
+        "source": {
+          "file": "remotion-license/REFERENCE.md",
+          "start": 1,
+          "end": 75
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n23",
+        "label": "remotion-license/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-license/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-license/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n13"
+      },
+      {
+        "id": "n24",
+        "label": "Files 21–30",
+        "kind": "group",
+        "description": "remotion-maps/REFERENCE.md … remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+        "source": {
+          "file": "remotion-maps/REFERENCE.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n25",
+        "label": "remotion-maps/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-maps/REFERENCE.md · 36 lines",
+        "source": {
+          "file": "remotion-maps/REFERENCE.md",
+          "start": 1,
+          "end": 36
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n26",
+        "label": "remotion-maps/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-maps/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-maps/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n27",
+        "label": "remotion-maps/techniques/cesium/TECHNIQUE.md",
+        "kind": "file",
+        "description": "remotion-maps/techniques/cesium/TECHNIQUE.md · 82 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/TECHNIQUE.md",
+          "start": 1,
+          "end": 82
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n28",
+        "label": "remotion-maps/techniques/cesium/assets/CesiumFly…",
+        "kind": "script",
+        "description": "remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx · 272 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
+          "start": 1,
+          "end": 272
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n29",
+        "label": "remotion-maps/techniques/cesium/assets/cesium-pa…",
+        "kind": "resource",
+        "description": "remotion-maps/techniques/cesium/assets/cesium-path.json · 299 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/assets/cesium-path.json",
+          "start": 1,
+          "end": 299
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n30",
+        "label": "remotion-maps/techniques/cesium/assets/city-path…",
+        "kind": "resource",
+        "description": "remotion-maps/techniques/cesium/assets/city-path.json · 12 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/assets/city-path.json",
+          "start": 1,
+          "end": 12
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n31",
+        "label": "remotion-maps/techniques/cesium/assets/example-R…",
+        "kind": "script",
+        "description": "remotion-maps/techniques/cesium/assets/example-Root.tsx · 39 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/assets/example-Root.tsx",
+          "start": 1,
+          "end": 39
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n32",
+        "label": "remotion-maps/techniques/cesium/assets/flight-pa…",
+        "kind": "script",
+        "description": "remotion-maps/techniques/cesium/assets/flight-path.ts · 38 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/assets/flight-path.ts",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n33",
+        "label": "remotion-maps/techniques/cesium/references/3d-da…",
+        "kind": "file",
+        "description": "remotion-maps/techniques/cesium/references/3d-data-sources.md · 45 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/references/3d-data-sources.md",
+          "start": 1,
+          "end": 45
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n34",
+        "label": "remotion-maps/techniques/cesium/references/3d-fl…",
+        "kind": "file",
+        "description": "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md · 129 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+          "start": 1,
+          "end": 129
+        },
+        "parent": "n24"
+      },
+      {
+        "id": "n35",
+        "label": "Files 31–40",
+        "kind": "group",
+        "description": "remotion-maps/techniques/cesium/references/3d-troubleshooting.md … remotion-markup/3d.md",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n36",
+        "label": "remotion-maps/techniques/cesium/references/3d-tr…",
+        "kind": "file",
+        "description": "remotion-maps/techniques/cesium/references/3d-troubleshooting.md · 57 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+          "start": 1,
+          "end": 57
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n37",
+        "label": "remotion-maps/techniques/cesium/scripts/prep-ces…",
+        "kind": "script",
+        "description": "remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs · 161 lines",
+        "source": {
+          "file": "remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs",
+          "start": 1,
+          "end": 161
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n38",
+        "label": "remotion-maps/techniques/mapbox/TECHNIQUE.md",
+        "kind": "file",
+        "description": "remotion-maps/techniques/mapbox/TECHNIQUE.md · 440 lines",
+        "source": {
+          "file": "remotion-maps/techniques/mapbox/TECHNIQUE.md",
+          "start": 1,
+          "end": 440
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n39",
+        "label": "remotion-maps/techniques/maplibre/TECHNIQUE.md",
+        "kind": "file",
+        "description": "remotion-maps/techniques/maplibre/TECHNIQUE.md · 484 lines",
+        "source": {
+          "file": "remotion-maps/techniques/maplibre/TECHNIQUE.md",
+          "start": 1,
+          "end": 484
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n40",
+        "label": "remotion-maps/techniques/maptiler/TECHNIQUE.md",
+        "kind": "file",
+        "description": "remotion-maps/techniques/maptiler/TECHNIQUE.md · 65 lines",
+        "source": {
+          "file": "remotion-maps/techniques/maptiler/TECHNIQUE.md",
+          "start": 1,
+          "end": 65
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n41",
+        "label": "remotion-maps/techniques/maptiler/assets/MapTile…",
+        "kind": "script",
+        "description": "remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts · 58 lines",
+        "source": {
+          "file": "remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts",
+          "start": 1,
+          "end": 58
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n42",
+        "label": "remotion-maps/techniques/maptiler/references/map…",
+        "kind": "file",
+        "description": "remotion-maps/techniques/maptiler/references/map-data-sources.md · 88 lines",
+        "source": {
+          "file": "remotion-maps/techniques/maptiler/references/map-data-sources.md",
+          "start": 1,
+          "end": 88
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n43",
+        "label": "remotion-maps/techniques/maptiler/references/ren…",
+        "kind": "file",
+        "description": "remotion-maps/techniques/maptiler/references/render-stability.md · 64 lines",
+        "source": {
+          "file": "remotion-maps/techniques/maptiler/references/render-stability.md",
+          "start": 1,
+          "end": 64
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n44",
+        "label": "remotion-maps/techniques/static-map/TECHNIQUE.md",
+        "kind": "file",
+        "description": "remotion-maps/techniques/static-map/TECHNIQUE.md · 37 lines",
+        "source": {
+          "file": "remotion-maps/techniques/static-map/TECHNIQUE.md",
+          "start": 1,
+          "end": 37
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n45",
+        "label": "3d.md",
+        "kind": "file",
+        "description": "remotion-markup/3d.md · 86 lines",
+        "source": {
+          "file": "remotion-markup/3d.md",
+          "start": 1,
+          "end": 86
+        },
+        "parent": "n35"
+      },
+      {
+        "id": "n46",
+        "label": "Files 41–50",
+        "kind": "group",
+        "description": "remotion-markup/REFERENCE.md … remotion-markup/cropping.md",
+        "source": {
+          "file": "remotion-markup/REFERENCE.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n47",
+        "label": "remotion-markup/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-markup/REFERENCE.md · 330 lines",
+        "source": {
+          "file": "remotion-markup/REFERENCE.md",
+          "start": 1,
+          "end": 330
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n48",
+        "label": "remotion-markup/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-markup/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-markup/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n49",
+        "label": "arabic-text.md",
+        "kind": "file",
+        "description": "remotion-markup/arabic-text.md · 88 lines",
+        "source": {
+          "file": "remotion-markup/arabic-text.md",
+          "start": 1,
+          "end": 88
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n50",
+        "label": "audio-visualization.md",
+        "kind": "file",
+        "description": "remotion-markup/audio-visualization.md · 198 lines",
+        "source": {
+          "file": "remotion-markup/audio-visualization.md",
+          "start": 1,
+          "end": 198
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n51",
+        "label": "audio.md",
+        "kind": "file",
+        "description": "remotion-markup/audio.md · 196 lines",
+        "source": {
+          "file": "remotion-markup/audio.md",
+          "start": 1,
+          "end": 196
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n52",
+        "label": "calculate-metadata.md",
+        "kind": "file",
+        "description": "remotion-markup/calculate-metadata.md · 136 lines",
+        "source": {
+          "file": "remotion-markup/calculate-metadata.md",
+          "start": 1,
+          "end": 136
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n53",
+        "label": "color-correction.md",
+        "kind": "file",
+        "description": "remotion-markup/color-correction.md · 191 lines",
+        "source": {
+          "file": "remotion-markup/color-correction.md",
+          "start": 1,
+          "end": 191
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n54",
+        "label": "compositions.md",
+        "kind": "file",
+        "description": "remotion-markup/compositions.md · 178 lines",
+        "source": {
+          "file": "remotion-markup/compositions.md",
+          "start": 1,
+          "end": 178
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n55",
+        "label": "connected-compositions.md",
+        "kind": "file",
+        "description": "remotion-markup/connected-compositions.md · 65 lines",
+        "source": {
+          "file": "remotion-markup/connected-compositions.md",
+          "start": 1,
+          "end": 65
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n56",
+        "label": "cropping.md",
+        "kind": "file",
+        "description": "remotion-markup/cropping.md · 36 lines",
+        "source": {
+          "file": "remotion-markup/cropping.md",
+          "start": 1,
+          "end": 36
+        },
+        "parent": "n46"
+      },
+      {
+        "id": "n57",
+        "label": "Files 51–60",
+        "kind": "group",
+        "description": "remotion-markup/effects.md … remotion-markup/lottie.md",
+        "source": {
+          "file": "remotion-markup/effects.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n58",
+        "label": "effects.md",
+        "kind": "file",
+        "description": "remotion-markup/effects.md · 286 lines",
+        "source": {
+          "file": "remotion-markup/effects.md",
+          "start": 1,
+          "end": 286
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n59",
+        "label": "embedding-videos.md",
+        "kind": "file",
+        "description": "remotion-markup/embedding-videos.md · 178 lines",
+        "source": {
+          "file": "remotion-markup/embedding-videos.md",
+          "start": 1,
+          "end": 178
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n60",
+        "label": "ffmpeg.md",
+        "kind": "file",
+        "description": "remotion-markup/ffmpeg.md · 38 lines",
+        "source": {
+          "file": "remotion-markup/ffmpeg.md",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n61",
+        "label": "gifs.md",
+        "kind": "file",
+        "description": "remotion-markup/gifs.md · 187 lines",
+        "source": {
+          "file": "remotion-markup/gifs.md",
+          "start": 1,
+          "end": 187
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n62",
+        "label": "google-fonts.md",
+        "kind": "file",
+        "description": "remotion-markup/google-fonts.md · 76 lines",
+        "source": {
+          "file": "remotion-markup/google-fonts.md",
+          "start": 1,
+          "end": 76
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n63",
+        "label": "html-in-canvas.md",
+        "kind": "file",
+        "description": "remotion-markup/html-in-canvas.md · 99 lines",
+        "source": {
+          "file": "remotion-markup/html-in-canvas.md",
+          "start": 1,
+          "end": 99
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n64",
+        "label": "images.md",
+        "kind": "file",
+        "description": "remotion-markup/images.md · 71 lines",
+        "source": {
+          "file": "remotion-markup/images.md",
+          "start": 1,
+          "end": 71
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n65",
+        "label": "light-leaks.md",
+        "kind": "file",
+        "description": "remotion-markup/light-leaks.md · 104 lines",
+        "source": {
+          "file": "remotion-markup/light-leaks.md",
+          "start": 1,
+          "end": 104
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n66",
+        "label": "local-fonts.md",
+        "kind": "file",
+        "description": "remotion-markup/local-fonts.md · 95 lines",
+        "source": {
+          "file": "remotion-markup/local-fonts.md",
+          "start": 1,
+          "end": 95
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n67",
+        "label": "lottie.md",
+        "kind": "file",
+        "description": "remotion-markup/lottie.md · 73 lines",
+        "source": {
+          "file": "remotion-markup/lottie.md",
+          "start": 1,
+          "end": 73
+        },
+        "parent": "n57"
+      },
+      {
+        "id": "n68",
+        "label": "Files 61–70",
+        "kind": "group",
+        "description": "remotion-markup/measuring-dom-nodes.md … remotion-markup/remotion-maps/techniques/cesium/assets/cesium-path.json",
+        "source": {
+          "file": "remotion-markup/measuring-dom-nodes.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n69",
+        "label": "measuring-dom-nodes.md",
+        "kind": "file",
+        "description": "remotion-markup/measuring-dom-nodes.md · 38 lines",
+        "source": {
+          "file": "remotion-markup/measuring-dom-nodes.md",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n70",
+        "label": "measuring-text.md",
+        "kind": "file",
+        "description": "remotion-markup/measuring-text.md · 146 lines",
+        "source": {
+          "file": "remotion-markup/measuring-text.md",
+          "start": 1,
+          "end": 146
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n71",
+        "label": "motion-blur.md",
+        "kind": "file",
+        "description": "remotion-markup/motion-blur.md · 106 lines",
+        "source": {
+          "file": "remotion-markup/motion-blur.md",
+          "start": 1,
+          "end": 106
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n72",
+        "label": "multi-scene-video.md",
+        "kind": "file",
+        "description": "remotion-markup/multi-scene-video.md · 21 lines",
+        "source": {
+          "file": "remotion-markup/multi-scene-video.md",
+          "start": 1,
+          "end": 21
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n73",
+        "label": "parameters.md",
+        "kind": "file",
+        "description": "remotion-markup/parameters.md · 96 lines",
+        "source": {
+          "file": "remotion-markup/parameters.md",
+          "start": 1,
+          "end": 96
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n74",
+        "label": "remotion-markup/remotion-maps/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/REFERENCE.md · 36 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/REFERENCE.md",
+          "start": 1,
+          "end": 36
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n75",
+        "label": "remotion-markup/remotion-maps/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-markup/remotion-maps/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n76",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/TECHNIQUE.md · 82 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/TECHNIQUE.md",
+          "start": 1,
+          "end": 82
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n77",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "script",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx · 272 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
+          "start": 1,
+          "end": 272
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n78",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "resource",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/assets/cesium-path.json · 299 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/assets/cesium-path.json",
+          "start": 1,
+          "end": 299
+        },
+        "parent": "n68"
+      },
+      {
+        "id": "n79",
+        "label": "Files 71–80",
+        "kind": "group",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/assets/city-path.json … remotion-markup/remotion-maps/techniques/maptiler/TECHNIQUE.md",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/assets/city-path.json",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n80",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "resource",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/assets/city-path.json · 12 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/assets/city-path.json",
+          "start": 1,
+          "end": 12
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n81",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "script",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/assets/example-Root.tsx · 39 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/assets/example-Root.tsx",
+          "start": 1,
+          "end": 39
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n82",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "script",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/assets/flight-path.ts · 38 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/assets/flight-path.ts",
+          "start": 1,
+          "end": 38
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n83",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/references/3d-data-sources.md · 45 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/references/3d-data-sources.md",
+          "start": 1,
+          "end": 45
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n84",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md · 129 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+          "start": 1,
+          "end": 129
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n85",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/references/3d-troubleshooting.md · 57 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+          "start": 1,
+          "end": 57
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n86",
+        "label": "remotion-markup/remotion-maps/techniques/cesium/…",
+        "kind": "script",
+        "description": "remotion-markup/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs · 161 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs",
+          "start": 1,
+          "end": 161
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n87",
+        "label": "remotion-markup/remotion-maps/techniques/mapbox/…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md · 440 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/mapbox/TECHNIQUE.md",
+          "start": 1,
+          "end": 440
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n88",
+        "label": "remotion-markup/remotion-maps/techniques/maplibr…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md · 484 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/maplibre/TECHNIQUE.md",
+          "start": 1,
+          "end": 484
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n89",
+        "label": "remotion-markup/remotion-maps/techniques/maptile…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/maptiler/TECHNIQUE.md · 65 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/maptiler/TECHNIQUE.md",
+          "start": 1,
+          "end": 65
+        },
+        "parent": "n79"
+      },
+      {
+        "id": "n90",
+        "label": "Files 81–90",
+        "kind": "group",
+        "description": "remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts … remotion-markup/timing.md",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n91",
+        "label": "remotion-markup/remotion-maps/techniques/maptile…",
+        "kind": "script",
+        "description": "remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts · 58 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts",
+          "start": 1,
+          "end": 58
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n92",
+        "label": "remotion-markup/remotion-maps/techniques/maptile…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/maptiler/references/map-data-sources.md · 88 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/maptiler/references/map-data-sources.md",
+          "start": 1,
+          "end": 88
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n93",
+        "label": "remotion-markup/remotion-maps/techniques/maptile…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/maptiler/references/render-stability.md · 64 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/maptiler/references/render-stability.md",
+          "start": 1,
+          "end": 64
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n94",
+        "label": "remotion-markup/remotion-maps/techniques/static-…",
+        "kind": "file",
+        "description": "remotion-markup/remotion-maps/techniques/static-map/TECHNIQUE.md · 37 lines",
+        "source": {
+          "file": "remotion-markup/remotion-maps/techniques/static-map/TECHNIQUE.md",
+          "start": 1,
+          "end": 37
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n95",
+        "label": "sequencing.md",
+        "kind": "file",
+        "description": "remotion-markup/sequencing.md · 28 lines",
+        "source": {
+          "file": "remotion-markup/sequencing.md",
+          "start": 1,
+          "end": 28
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n96",
+        "label": "sfx.md",
+        "kind": "file",
+        "description": "remotion-markup/sfx.md · 51 lines",
+        "source": {
+          "file": "remotion-markup/sfx.md",
+          "start": 1,
+          "end": 51
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n97",
+        "label": "silence-detection.md",
+        "kind": "file",
+        "description": "remotion-markup/silence-detection.md · 71 lines",
+        "source": {
+          "file": "remotion-markup/silence-detection.md",
+          "start": 1,
+          "end": 71
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n98",
+        "label": "text-highlights.md",
+        "kind": "file",
+        "description": "remotion-markup/text-highlights.md · 56 lines",
+        "source": {
+          "file": "remotion-markup/text-highlights.md",
+          "start": 1,
+          "end": 56
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n99",
+        "label": "timing-props.md",
+        "kind": "file",
+        "description": "remotion-markup/timing-props.md · 90 lines",
+        "source": {
+          "file": "remotion-markup/timing-props.md",
+          "start": 1,
+          "end": 90
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n100",
+        "label": "timing.md",
+        "kind": "file",
+        "description": "remotion-markup/timing.md · 111 lines",
+        "source": {
+          "file": "remotion-markup/timing.md",
+          "start": 1,
+          "end": 111
+        },
+        "parent": "n90"
+      },
+      {
+        "id": "n101",
+        "label": "Files 91–100",
+        "kind": "group",
+        "description": "remotion-markup/transitions.md … remotion-render/agents/openai.yaml",
+        "source": {
+          "file": "remotion-markup/transitions.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n102",
+        "label": "transitions.md",
+        "kind": "file",
+        "description": "remotion-markup/transitions.md · 291 lines",
+        "source": {
+          "file": "remotion-markup/transitions.md",
+          "start": 1,
+          "end": 291
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n103",
+        "label": "video-editing.md",
+        "kind": "file",
+        "description": "remotion-markup/video-editing.md · 148 lines",
+        "source": {
+          "file": "remotion-markup/video-editing.md",
+          "start": 1,
+          "end": 148
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n104",
+        "label": "video-matting.md",
+        "kind": "file",
+        "description": "remotion-markup/video-matting.md · 65 lines",
+        "source": {
+          "file": "remotion-markup/video-matting.md",
+          "start": 1,
+          "end": 65
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n105",
+        "label": "remotion-multimedia/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-multimedia/REFERENCE.md · 20 lines",
+        "source": {
+          "file": "remotion-multimedia/REFERENCE.md",
+          "start": 1,
+          "end": 20
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n106",
+        "label": "remotion-multimedia/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-multimedia/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-multimedia/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n107",
+        "label": "get-audio-duration.md",
+        "kind": "file",
+        "description": "remotion-multimedia/get-audio-duration.md · 61 lines",
+        "source": {
+          "file": "remotion-multimedia/get-audio-duration.md",
+          "start": 1,
+          "end": 61
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n108",
+        "label": "get-video-dimensions.md",
+        "kind": "file",
+        "description": "remotion-multimedia/get-video-dimensions.md · 72 lines",
+        "source": {
+          "file": "remotion-multimedia/get-video-dimensions.md",
+          "start": 1,
+          "end": 72
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n109",
+        "label": "get-video-duration.md",
+        "kind": "file",
+        "description": "remotion-multimedia/get-video-duration.md · 61 lines",
+        "source": {
+          "file": "remotion-multimedia/get-video-duration.md",
+          "start": 1,
+          "end": 61
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n110",
+        "label": "remotion-render/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-render/REFERENCE.md · 84 lines",
+        "source": {
+          "file": "remotion-render/REFERENCE.md",
+          "start": 1,
+          "end": 84
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n111",
+        "label": "remotion-render/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-render/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-render/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n101"
+      },
+      {
+        "id": "n112",
+        "label": "Files 101–110",
+        "kind": "group",
+        "description": "remotion-render/opentimeline.md … remotion-upgrade/REFERENCE.md",
+        "source": {
+          "file": "remotion-render/opentimeline.md",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n113",
+        "label": "opentimeline.md",
+        "kind": "file",
+        "description": "remotion-render/opentimeline.md · 325 lines",
+        "source": {
+          "file": "remotion-render/opentimeline.md",
+          "start": 1,
+          "end": 325
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n114",
+        "label": "transparent-videos.md",
+        "kind": "file",
+        "description": "remotion-render/transparent-videos.md · 106 lines",
+        "source": {
+          "file": "remotion-render/transparent-videos.md",
+          "start": 1,
+          "end": 106
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n115",
+        "label": "remotion-saas/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-saas/REFERENCE.md · 33 lines",
+        "source": {
+          "file": "remotion-saas/REFERENCE.md",
+          "start": 1,
+          "end": 33
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n116",
+        "label": "remotion-saas/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-saas/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-saas/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n117",
+        "label": "framework.md",
+        "kind": "file",
+        "description": "remotion-saas/framework.md · 19 lines",
+        "source": {
+          "file": "remotion-saas/framework.md",
+          "start": 1,
+          "end": 19
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n118",
+        "label": "player.md",
+        "kind": "file",
+        "description": "remotion-saas/player.md · 33 lines",
+        "source": {
+          "file": "remotion-saas/player.md",
+          "start": 1,
+          "end": 33
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n119",
+        "label": "rendering.md",
+        "kind": "file",
+        "description": "remotion-saas/rendering.md · 95 lines",
+        "source": {
+          "file": "remotion-saas/rendering.md",
+          "start": 1,
+          "end": 95
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n120",
+        "label": "remotion-studio/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-studio/REFERENCE.md · 32 lines",
+        "source": {
+          "file": "remotion-studio/REFERENCE.md",
+          "start": 1,
+          "end": 32
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n121",
+        "label": "remotion-studio/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-studio/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-studio/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n122",
+        "label": "remotion-upgrade/REFERENCE.md",
+        "kind": "file",
+        "description": "remotion-upgrade/REFERENCE.md · 31 lines",
+        "source": {
+          "file": "remotion-upgrade/REFERENCE.md",
+          "start": 1,
+          "end": 31
+        },
+        "parent": "n112"
+      },
+      {
+        "id": "n123",
+        "label": "Files 111–111",
+        "kind": "group",
+        "description": "remotion-upgrade/agents/openai.yaml … remotion-upgrade/agents/openai.yaml",
+        "source": {
+          "file": "remotion-upgrade/agents/openai.yaml",
+          "start": 1,
+          "end": 1
+        }
+      },
+      {
+        "id": "n124",
+        "label": "remotion-upgrade/agents/openai.yaml",
+        "kind": "resource",
+        "description": "remotion-upgrade/agents/openai.yaml · 7 lines",
+        "source": {
+          "file": "remotion-upgrade/agents/openai.yaml",
+          "start": 1,
+          "end": 7
+        },
+        "parent": "n123"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n9",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n47",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n16",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n25",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n105",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n120",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n110",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n115",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n14",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n22",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n1",
+        "to": "n122",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n8",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n6",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n7",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n4",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n6",
+        "to": "n8",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n6",
+        "to": "n99",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n7",
+        "to": "n8",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n8",
+        "to": "n6",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n120",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n47",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n12",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n54",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n103",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n72",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n9",
+        "to": "n11",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n14",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n16",
+        "to": "n9",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n16",
+        "to": "n122",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n16",
+        "to": "n47",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n18",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n18",
+        "to": "n103",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n18",
+        "to": "n55",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n18",
+        "to": "n20",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n21",
+        "to": "n103",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n21",
+        "to": "n55",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n25",
+        "to": "n44",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n25",
+        "to": "n38",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n25",
+        "to": "n39",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n25",
+        "to": "n40",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n25",
+        "to": "n27",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n28",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n31",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n37",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n34",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n33",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n36",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n32",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n29",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n27",
+        "to": "n30",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n28",
+        "to": "n29",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n28",
+        "to": "n32",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n31",
+        "to": "n28",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n31",
+        "to": "n30",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n33",
+        "to": "n28",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n34",
+        "to": "n37",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n34",
+        "to": "n28",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n36",
+        "to": "n28",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n37",
+        "to": "n29",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n38",
+        "to": "n43",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n39",
+        "to": "n43",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n40",
+        "to": "n41",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n40",
+        "to": "n42",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n40",
+        "to": "n43",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n42",
+        "to": "n41",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n44",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n44",
+        "to": "n47",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n1",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n103",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n95",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n99",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n74",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n98",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n72",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n55",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n59",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n51",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n56",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n104",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n102",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n71",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n63",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n58",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n53",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n45",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n96",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n50",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n4",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n49",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n62",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n66",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n61",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n64",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n67",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n100",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n73",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n69",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n70",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n60",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n97",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n52",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n54",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n120",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n47",
+        "to": "n110",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n49",
+        "to": "n62",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n51",
+        "to": "n107",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n51",
+        "to": "n52",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n51",
+        "to": "n102",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n52",
+        "to": "n109",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n52",
+        "to": "n108",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n53",
+        "to": "n58",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n54",
+        "to": "n6",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n54",
+        "to": "n52",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n54",
+        "to": "n55",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n55",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n56",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n58",
+        "to": "n53",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n71",
+        "to": "n102",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n72",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n72",
+        "to": "n102",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n72",
+        "to": "n55",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n74",
+        "to": "n94",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n74",
+        "to": "n87",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n74",
+        "to": "n88",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n74",
+        "to": "n89",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n74",
+        "to": "n76",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n77",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n81",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n86",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n84",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n83",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n85",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n82",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n78",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n76",
+        "to": "n80",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n77",
+        "to": "n78",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n77",
+        "to": "n82",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n81",
+        "to": "n77",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n81",
+        "to": "n80",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n83",
+        "to": "n77",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n84",
+        "to": "n86",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n84",
+        "to": "n77",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n85",
+        "to": "n77",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n86",
+        "to": "n78",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n87",
+        "to": "n93",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n88",
+        "to": "n93",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n89",
+        "to": "n91",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n89",
+        "to": "n92",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n89",
+        "to": "n93",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n92",
+        "to": "n91",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n94",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n94",
+        "to": "n47",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n95",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n95",
+        "to": "n99",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n95",
+        "to": "n103",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n97",
+        "to": "n60",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n98",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n99",
+        "to": "n18",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n102",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n102",
+        "to": "n71",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n103",
+        "to": "n21",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n103",
+        "to": "n6",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n105",
+        "to": "n107",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n105",
+        "to": "n108",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n105",
+        "to": "n109",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n110",
+        "to": "n22",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n110",
+        "to": "n114",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n110",
+        "to": "n113",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n115",
+        "to": "n117",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n115",
+        "to": "n118",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n115",
+        "to": "n119",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n118",
+        "to": "n117",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n118",
+        "to": "n119",
+        "kind": "reference",
+        "label": ""
+      },
+      {
+        "from": "n119",
+        "to": "n22",
+        "kind": "reference",
+        "label": ""
+      }
+    ],
+    "scenarios": []
+  },
+  "warnings": []
+}
